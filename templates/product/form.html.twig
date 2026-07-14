@@ -1,0 +1,98 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ isNew ? 'New Product' : 'Edit Product' }} | Mac Store{% endblock %}
+
+{% block body %}
+<div class="max-w-[1200px] mx-auto px-margin-desktop py-section-gap flex gap-gutter">
+    {% include 'product/_sidebar.html.twig' %}
+
+    <div class="flex-1 min-w-0">
+        <div class="flex items-center justify-between mb-stack-lg">
+            <div>
+                <h1 class="font-headline-xl text-headline-xl">{{ isNew ? 'New Product' : 'Edit Product' }}</h1>
+                <p class="font-body-md text-on-surface-variant">{{ isNew ? 'Add a new product to your store.' : 'Update product details.' }}</p>
+            </div>
+            <a class="bg-surface-container-highest text-on-surface px-6 py-2 rounded-full font-label-md hover:bg-surface-variant transition-all flex items-center gap-2" href="{{ path('admin_products') }}">
+                <span class="material-symbols-outlined text-sm">arrow_back</span>
+                Back
+            </a>
+        </div>
+
+        {% for flash in app.flashes('success') %}
+            <div class="bg-primary-container text-on-primary-container p-4 rounded-xl mb-stack-md font-body-md">{{ flash }}</div>
+        {% endfor %}
+
+        <div class="p-8 rounded-xl bg-surface-container-lowest border border-outline-variant">
+            {{ form_start(form, {'attr': {'class': 'flex flex-col gap-stack-md'}}) }}
+
+                {% if form_errors(form) %}
+                    <div class="bg-error-container text-on-error-container p-4 rounded-xl font-body-md">
+                        {{ form_errors(form) }}
+                    </div>
+                {% endif %}
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+                    <div class="flex flex-col gap-stack-sm">
+                        {{ form_label(form.name, null, {'label_attr': {'class': 'font-label-md text-label-md text-on-surface'}}) }}
+                        {{ form_widget(form.name, {'attr': {'class': 'px-4 py-3 rounded-xl border-none bg-surface-container-highest focus:ring-2 focus:ring-primary outline-none transition-all w-full'}}) }}
+                        {{ form_errors(form.name) }}
+                    </div>
+                    <div class="flex flex-col gap-stack-sm">
+                        {{ form_label(form.slug, null, {'label_attr': {'class': 'font-label-md text-label-md text-on-surface'}}) }}
+                        {{ form_widget(form.slug, {'attr': {'class': 'px-4 py-3 rounded-xl border-none bg-surface-container-highest focus:ring-2 focus:ring-primary outline-none transition-all w-full'}}) }}
+                        {{ form_errors(form.slug) }}
+                        {% if form.slug.vars.help %}
+                            <span class="text-label-sm text-on-surface-variant">{{ form.slug.vars.help }}</span>
+                        {% endif %}
+                    </div>
+                    <div class="flex flex-col gap-stack-sm">
+                        {{ form_label(form.price, null, {'label_attr': {'class': 'font-label-md text-label-md text-on-surface'}}) }}
+                        {{ form_widget(form.price, {'attr': {'class': 'px-4 py-3 rounded-xl border-none bg-surface-container-highest focus:ring-2 focus:ring-primary outline-none transition-all w-full'}}) }}
+                        {{ form_errors(form.price) }}
+                    </div>
+                    <div class="flex flex-col gap-stack-sm">
+                        {{ form_label(form.compareAtPrice, null, {'label_attr': {'class': 'font-label-md text-label-md text-on-surface'}}) }}
+                        {{ form_widget(form.compareAtPrice, {'attr': {'class': 'px-4 py-3 rounded-xl border-none bg-surface-container-highest focus:ring-2 focus:ring-primary outline-none transition-all w-full'}}) }}
+                        {{ form_errors(form.compareAtPrice) }}
+                    </div>
+                    <div class="flex flex-col gap-stack-sm">
+                        {{ form_label(form.sku, null, {'label_attr': {'class': 'font-label-md text-label-md text-on-surface'}}) }}
+                        {{ form_widget(form.sku, {'attr': {'class': 'px-4 py-3 rounded-xl border-none bg-surface-container-highest focus:ring-2 focus:ring-primary outline-none transition-all w-full'}}) }}
+                        {{ form_errors(form.sku) }}
+                    </div>
+                    <div class="flex flex-col gap-stack-sm">
+                        {{ form_label(form.stock, null, {'label_attr': {'class': 'font-label-md text-label-md text-on-surface'}}) }}
+                        {{ form_widget(form.stock, {'attr': {'class': 'px-4 py-3 rounded-xl border-none bg-surface-container-highest focus:ring-2 focus:ring-primary outline-none transition-all w-full'}}) }}
+                        {{ form_errors(form.stock) }}
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-stack-sm">
+                    {{ form_label(form.description, null, {'label_attr': {'class': 'font-label-md text-label-md text-on-surface'}}) }}
+                    {{ form_widget(form.description, {'attr': {'class': 'px-4 py-3 rounded-xl border-none bg-surface-container-highest focus:ring-2 focus:ring-primary outline-none transition-all w-full min-h-[120px]'}}) }}
+                    {{ form_errors(form.description) }}
+                </div>
+
+                <div class="flex flex-col gap-stack-sm">
+                    {{ form_label(form.categories, null, {'label_attr': {'class': 'font-label-md text-label-md text-on-surface'}}) }}
+                    {{ form_widget(form.categories, {'attr': {'class': 'px-4 py-3 rounded-xl border-none bg-surface-container-highest focus:ring-2 focus:ring-primary outline-none transition-all w-full'}}) }}
+                    {{ form_errors(form.categories) }}
+                </div>
+
+                <div class="flex items-center gap-stack-sm">
+                    {{ form_widget(form.isActive, {'attr': {'class': 'w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary'}}) }}
+                    {{ form_label(form.isActive, null, {'label_attr': {'class': 'font-label-md text-label-md text-on-surface'}}) }}
+                </div>
+
+                <div class="flex items-center gap-stack-sm pt-stack-sm border-t border-outline-variant">
+                    <button class="bg-primary text-on-primary px-8 py-3 rounded-xl font-label-md hover:opacity-90 transition-all" type="submit">
+                        {{ isNew ? 'Create Product' : 'Save Changes' }}
+                    </button>
+                    <a class="text-on-surface-variant px-6 py-3 rounded-xl font-label-md hover:bg-surface-container-high transition-all" href="{{ path('admin_products') }}">Cancel</a>
+                </div>
+
+            {{ form_end(form) }}
+        </div>
+    </div>
+</div>
+{% endblock %}

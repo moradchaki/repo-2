@@ -1,0 +1,66 @@
+{% extends 'security/layout.html.twig' %}
+
+{% block title %}My Account | Mac Store{% endblock %}
+
+{% block body %}
+<div class="w-full max-w-[1200px] mx-auto px-margin-desktop py-section-gap">
+    <div class="flex items-center justify-between mb-stack-lg">
+        <div>
+            <h1 class="font-headline-xl text-headline-xl">My Account</h1>
+            <p class="font-body-md text-on-surface-variant">Welcome back, {{ app.user.fullname }}</p>
+        </div>
+        <div class="flex items-center gap-stack-sm">
+            <a class="bg-primary-container text-on-primary-container px-6 py-2 rounded-full font-label-md hover:opacity-90 transition-all flex items-center gap-2" href="{{ path('dashboard') }}">
+                <span class="material-symbols-outlined text-sm">dashboard</span>
+                Dashboard
+            </a>
+            <a class="bg-surface-container-highest text-on-surface px-6 py-2 rounded-full font-label-md hover:bg-surface-variant transition-all" href="{{ path('logout') }}">Sign Out</a>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+        <a class="p-6 rounded-xl bg-surface-container-low hover:shadow-md transition-all" href="{{ path('dashboard') }}">
+            <span class="material-symbols-outlined text-primary text-3xl mb-stack-sm">dashboard</span>
+            <h3 class="font-headline-md text-headline-md">Dashboard</h3>
+            <p class="text-body-md text-on-surface-variant">Store overview and analytics.</p>
+        </a>
+        <div class="p-6 rounded-xl bg-surface-container-low hover:shadow-md transition-all cursor-pointer">
+            <span class="material-symbols-outlined text-primary text-3xl mb-stack-sm">person</span>
+            <h3 class="font-headline-md text-headline-md">Profile</h3>
+            <p class="text-body-md text-on-surface-variant">Manage your personal information.</p>
+        </div>
+        <a class="p-6 rounded-xl bg-surface-container-low hover:shadow-md transition-all" href="{{ path('orders') }}">
+            <span class="material-symbols-outlined text-primary text-3xl mb-stack-sm">local_shipping</span>
+            <h3 class="font-headline-md text-headline-md">Orders</h3>
+            <p class="text-body-md text-on-surface-variant">View your order history.</p>
+        </a>
+        <div class="p-6 rounded-xl bg-surface-container-low hover:shadow-md transition-all cursor-pointer">
+            <span class="material-symbols-outlined text-primary text-3xl mb-stack-sm">location_on</span>
+            <h3 class="font-headline-md text-headline-md">Addresses</h3>
+            <p class="text-body-md text-on-surface-variant">Manage shipping addresses.</p>
+        </div>
+    </div>
+
+    <div class="mt-stack-lg p-6 rounded-xl bg-surface-container-lowest border border-outline-variant">
+        <h2 class="font-headline-md text-headline-md mb-stack-md">Account Details</h2>
+        <dl class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+            <div>
+                <dt class="text-label-sm text-on-surface-variant uppercase tracking-widest">Email</dt>
+                <dd class="font-body-md">{{ app.user.email }}</dd>
+            </div>
+            <div>
+                <dt class="text-label-sm text-on-surface-variant uppercase tracking-widest">Name</dt>
+                <dd class="font-body-md">{{ app.user.fullname }}</dd>
+            </div>
+            <div>
+                <dt class="text-label-sm text-on-surface-variant uppercase tracking-widest">Member since</dt>
+                <dd class="font-body-md">{{ app.user.createdAt|date('F j, Y') }}</dd>
+            </div>
+            <div>
+                <dt class="text-label-sm text-on-surface-variant uppercase tracking-widest">Roles</dt>
+                <dd class="font-body-md">{{ app.user.roles|join(', ') }}</dd>
+            </div>
+        </dl>
+    </div>
+</div>
+{% endblock %}

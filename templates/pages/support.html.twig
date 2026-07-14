@@ -1,0 +1,90 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Support | Mac Store{% endblock %}
+
+{% block body %}
+<section class="relative min-h-[400px] flex items-center justify-center overflow-hidden bg-surface-container-lowest">
+    <div class="max-w-[800px] mx-auto px-margin-desktop text-center flex flex-col items-center gap-stack-lg z-10">
+        <span class="font-label-md text-label-md text-primary tracking-widest uppercase">Support</span>
+        <h1 class="font-display-lg-mobile text-display-lg-mobile md:text-headline-xl text-on-surface">How can we help you?</h1>
+        <p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg">Get expert support, service, and repair for all your Apple products.</p>
+        <div class="w-full max-w-lg relative">
+            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+            <input class="w-full pl-12 pr-6 py-4 rounded-xl border-none bg-surface-container-highest focus:ring-2 focus:ring-primary outline-none transition-all" placeholder="Search support topics..." type="text" />
+        </div>
+    </div>
+</section>
+
+<section class="py-section-gap bg-background">
+    <div class="max-w-[1200px] mx-auto px-margin-desktop">
+        <h2 class="font-headline-xl text-headline-xl text-center mb-stack-lg">Popular support topics.</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+            <div class="p-6 rounded-xl bg-surface-container-low flex items-start gap-stack-md hover:shadow-md transition-all cursor-pointer">
+                <span class="material-symbols-outlined text-primary text-3xl">iphone</span>
+                <div>
+                    <h3 class="font-headline-md text-headline-md">iPhone Support</h3>
+                    <p class="text-body-md text-on-surface-variant">Get help with your iPhone, from setup to troubleshooting.</p>
+                </div>
+            </div>
+            <div class="p-6 rounded-xl bg-surface-container-low flex items-start gap-stack-md hover:shadow-md transition-all cursor-pointer">
+                <span class="material-symbols-outlined text-primary text-3xl">laptop_mac</span>
+                <div>
+                    <h3 class="font-headline-md text-headline-md">Mac Support</h3>
+                    <p class="text-body-md text-on-surface-variant">Find solutions for your Mac, including hardware and software.</p>
+                </div>
+            </div>
+            <div class="p-6 rounded-xl bg-surface-container-low flex items-start gap-stack-md hover:shadow-md transition-all cursor-pointer">
+                <span class="material-symbols-outlined text-primary text-3xl">watch</span>
+                <div>
+                    <h3 class="font-headline-md text-headline-md">Watch Support</h3>
+                    <p class="text-body-md text-on-surface-variant">Learn about Apple Watch features, settings, and repairs.</p>
+                </div>
+            </div>
+            <div class="p-6 rounded-xl bg-surface-container-low flex items-start gap-stack-md hover:shadow-md transition-all cursor-pointer">
+                <span class="material-symbols-outlined text-primary text-3xl">headphones</span>
+                <div>
+                    <h3 class="font-headline-md text-headline-md">AirPods Support</h3>
+                    <p class="text-body-md text-on-surface-variant">Troubleshoot connectivity, sound, and battery issues.</p>
+                </div>
+            </div>
+            <div class="p-6 rounded-xl bg-surface-container-low flex items-start gap-stack-md hover:shadow-md transition-all cursor-pointer">
+                <span class="material-symbols-outlined text-primary text-3xl">apple</span>
+                <div>
+                    <h3 class="font-headline-md text-headline-md">Apple ID</h3>
+                    <p class="text-body-md text-on-surface-variant">Manage your account, passwords, and security settings.</p>
+                </div>
+            </div>
+            <div class="p-6 rounded-xl bg-surface-container-low flex items-start gap-stack-md hover:shadow-md transition-all cursor-pointer">
+                <span class="material-symbols-outlined text-primary text-3xl">build</span>
+                <div>
+                    <h3 class="font-headline-md text-headline-md">Repairs & Service</h3>
+                    <p class="text-body-md text-on-surface-variant">Find authorized service providers and repair options.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-section-gap bg-surface-container-low">
+    <div class="max-w-[1200px] mx-auto px-margin-desktop grid grid-cols-1 md:grid-cols-3 gap-gutter">
+        <div class="flex flex-col items-center text-center gap-stack-sm p-8">
+            <span class="material-symbols-outlined text-primary text-4xl">chat</span>
+            <h3 class="font-headline-md text-headline-md">Chat with us</h3>
+            <p class="text-body-md text-on-surface-variant">Get answers from our support team in real time.</p>
+            <button class="mt-stack-sm bg-primary text-on-primary px-6 py-2 rounded-full font-label-md">Start chat</button>
+        </div>
+        <div class="flex flex-col items-center text-center gap-stack-sm p-8">
+            <span class="material-symbols-outlined text-primary text-4xl">call</span>
+            <h3 class="font-headline-md text-headline-md">Call us</h3>
+            <p class="text-body-md text-on-surface-variant">Speak directly to a support specialist.</p>
+            <button class="mt-stack-sm bg-primary text-on-primary px-6 py-2 rounded-full font-label-md">1-800-MY-APPLE</button>
+        </div>
+        <div class="flex flex-col items-center text-center gap-stack-sm p-8">
+            <span class="material-symbols-outlined text-primary text-4xl">store</span>
+            <h3 class="font-headline-md text-headline-md">Find a Store</h3>
+            <p class="text-body-md text-on-surface-variant">Visit us at an Apple Store near you.</p>
+            <button class="mt-stack-sm bg-primary text-on-primary px-6 py-2 rounded-full font-label-md">Find locations</button>
+        </div>
+    </div>
+</section>
+{% endblock %}

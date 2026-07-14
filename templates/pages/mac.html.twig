@@ -1,0 +1,67 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mac | Mac Store{% endblock %}
+
+{% block body %}
+<section class="relative min-h-[600px] flex items-center justify-center overflow-hidden bg-surface-container-lowest">
+    <div class="max-w-[1200px] mx-auto px-margin-desktop w-full grid grid-cols-1 lg:grid-cols-2 gap-gutter items-center z-10">
+        <div class="flex flex-col gap-stack-md">
+            <span class="font-label-md text-label-md text-primary tracking-widest uppercase">Mac Family</span>
+            <h1 class="font-display-lg text-display-lg text-on-surface leading-tight">All the Mac.<br><span class="text-primary-container">Built for you.</span></h1>
+            <p class="font-body-lg text-body-lg text-on-surface-variant max-w-md">From the ultra-portable MacBook Air to the powerhouse Mac Pro, find the Mac that fits your life.</p>
+            <div class="flex gap-stack-md mt-stack-lg">
+                <button class="px-8 py-3 bg-primary-container text-on-primary rounded-full font-label-md hover:opacity-90 transition-all shadow-md">Compare models</button>
+                <button class="px-8 py-3 bg-secondary-container text-on-secondary-container rounded-full font-label-md hover:bg-surface-variant transition-all">Shop Mac</button>
+            </div>
+        </div>
+        <div class="relative h-[400px] lg:h-[500px] flex items-center justify-center">
+            <img class="w-full h-full object-contain drop-shadow-2xl scale-110" alt="Mac lineup" src="https://images.unsplash.com/photo-1559163479-98365644374a?w=800&auto=format" />
+        </div>
+    </div>
+</section>
+
+<section class="py-section-gap bg-background">
+    <div class="max-w-[1200px] mx-auto px-margin-desktop">
+        <twig:section_header title="Explore the lineup." />
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+            {% for product in products %}
+                <twig:product_card :product="product" />
+            {% else %}
+                <p class="col-span-full text-center text-on-surface-variant py-12">No products available.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="py-section-gap bg-inverse-surface text-inverse-on-surface">
+    <div class="max-w-[800px] mx-auto px-margin-desktop text-center flex flex-col items-center gap-stack-lg">
+        <h2 class="font-headline-xl text-headline-xl">Why Mac?</h2>
+        <p class="font-body-lg text-body-lg text-outline-variant">With powerful Apple silicon, stunning displays, and seamless integration with your other devices, Mac delivers an experience you won't find anywhere else.</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter w-full mt-stack-md">
+            <div class="p-6 rounded-xl bg-surface-container-highest/10 backdrop-blur-md border border-white/5">
+                <span class="material-symbols-outlined text-primary-fixed text-3xl mb-stack-sm">bolt</span>
+                <h3 class="font-headline-md text-headline-md mb-2">Performance</h3>
+                <p class="text-body-md text-outline-variant">Industry-leading performance per watt with Apple silicon.</p>
+            </div>
+            <div class="p-6 rounded-xl bg-surface-container-highest/10 backdrop-blur-md border border-white/5">
+                <span class="material-symbols-outlined text-primary-fixed text-3xl mb-stack-sm">battery_charging_full</span>
+                <h3 class="font-headline-md text-headline-md mb-2">Battery Life</h3>
+                <p class="text-body-md text-outline-variant">Up to 22 hours of battery life on MacBook Pro.</p>
+            </div>
+            <div class="p-6 rounded-xl bg-surface-container-highest/10 backdrop-blur-md border border-white/5">
+                <span class="material-symbols-outlined text-primary-fixed text-3xl mb-stack-sm">lock</span>
+                <h3 class="font-headline-md text-headline-md mb-2">Privacy</h3>
+                <p class="text-body-md text-outline-variant">Built-in security features keep your data safe.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-section-gap bg-surface-container-low">
+    <div class="max-w-[800px] mx-auto px-margin-desktop text-center flex flex-col items-center gap-stack-lg">
+        <h2 class="font-display-lg-mobile text-display-lg-mobile md:text-headline-xl">Get help choosing.</h2>
+        <p class="font-body-lg text-body-lg text-on-surface-variant">Talk to a Mac specialist at an Apple Store or online to find the perfect Mac for you.</p>
+        <button class="bg-primary text-on-primary px-10 py-4 rounded-xl font-label-md hover:opacity-90 transition-all">Find a Store</button>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% set slug = product ? product.slug : null %}
+<div class="p-6 rounded-xl bg-surface-container-low flex flex-col items-center gap-stack-sm hover:shadow-lg transition-all group relative">
+    <a href="{{ slug ? path('product_show', { slug: slug }) : '#' }}" class="flex flex-col items-center gap-stack-sm">
+        {% if imageUrl %}
+            <img class="w-32 h-32 object-contain mb-stack-sm group-hover:scale-110 transition-transform duration-300" alt="{{ alt }}" src="{{ imageUrl }}" loading="lazy" />
+        {% else %}
+            <div class="w-32 h-32 mb-stack-sm rounded-xl bg-surface-container-highest flex items-center justify-center">
+                <span class="material-symbols-outlined text-4xl text-on-surface-variant">inventory_2</span>
+            </div>
+        {% endif %}
+        <h3 class="font-headline-md text-headline-md text-on-surface">{{ name }}</h3>
+        <p class="text-label-md text-on-surface-variant">{{ price }}</p>
+        <div class="flex items-center gap-3 text-label-sm text-on-surface-variant">
+            <span class="flex items-center gap-1">
+                <span class="material-symbols-outlined text-base">visibility</span>
+                {{ viewCount }}
+            </span>
+            <span class="flex items-center gap-1">
+                <span class="material-symbols-outlined text-base">favorite</span>
+                {{ likeCount }}
+            </span>
+        </div>
+    </a>
+    <div class="flex items-center gap-2 mt-stack-sm w-full">
+        <a href="{{ slug ? path('product_show', { slug: slug }) : '#' }}" class="flex-1 flex items-center justify-center gap-1.5 bg-primary text-on-primary px-4 py-2.5 rounded-xl font-label-md hover:opacity-90 transition-all">
+            <span class="material-symbols-outlined text-lg">shopping_bag</span>
+            Buy
+        </a>
+        <button class="p-2.5 rounded-xl border border-outline-variant text-on-surface-variant hover:text-error hover:border-error transition-all" title="Like">
+            <span class="material-symbols-outlined text-lg">favorite_border</span>
+        </button>
+        <a href="{{ slug ? path('product_show', { slug: slug }) : '#' }}" class="p-2.5 rounded-xl border border-outline-variant text-on-surface-variant hover:text-primary hover:border-primary transition-all" title="View details">
+            <span class="material-symbols-outlined text-lg">visibility</span>
+        </a>
+    </div>
+</div>

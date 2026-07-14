@@ -1,0 +1,88 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Order Confirmed | Mac Store{% endblock %}
+
+{% block body %}
+<div class="max-w-[600px] mx-auto px-margin-desktop py-section-gap min-h-screen flex flex-col items-center justify-center text-center">
+    <div class="w-16 h-16 rounded-full bg-primary-container flex items-center justify-center mb-stack-md">
+        <span class="material-symbols-outlined text-3xl text-primary">check</span>
+    </div>
+
+    <h1 class="font-headline-xl text-headline-xl mb-stack-sm">Order Confirmed!</h1>
+    <p class="font-body-lg text-body-lg text-on-surface-variant mb-stack-lg">Thank you for your purchase.</p>
+
+    {% for flash in app.flashes('success') %}
+        <div class="bg-primary-container text-on-primary-container p-4 rounded-xl mb-stack-md font-body-md w-full">{{ flash }}</div>
+    {% endfor %}
+
+    <div class="w-full p-6 rounded-xl bg-surface-container-low border border-outline-variant text-left mb-stack-lg">
+        <div class="flex items-center justify-between mb-stack-md">
+            <h3 class="font-headline-md text-headline-md">Order Details</h3>
+            <span class="text-label-sm text-on-surface-variant bg-surface-container-high px-3 py-1 rounded-full uppercase">{{ order.status }}</span>
+        </div>
+
+        <div class="flex flex-col gap-stack-sm mb-stack-md">
+            <div class="flex justify-between font-body-md">
+                <span class="text-on-surface-variant">Reference</span>
+                <span class="font-label-md">{{ order.reference }}</span>
+            </div>
+            <div class="flex justify-between font-body-md">
+                <span class="text-on-surface-variant">Date</span>
+                <span>{{ order.createdAt|date('M d, Y - H:i') }}</span>
+            </div>
+        </div>
+
+        <div class="h-px bg-outline-variant my-stack-md"></div>
+
+        <div class="flex flex-col gap-stack-md">
+            {% for item in order.items %}
+                <div class="flex items-center justify-between">
+                    <div class="flex-1 min-w-0">
+                        <p class="font-label-md truncate">{{ item.productName }}</p>
+                        <p class="text-label-sm text-on-surface-variant">Qty: {{ item.quantity }} × ${{ item.unitPrice|number_format(2) }}</p>
+                    </div>
+                    <span class="font-label-md shrink-0">${{ item.total|number_format(2) }}</span>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="h-px bg-outline-variant my-stack-md"></div>
+
+        <div class="flex flex-col gap-stack-sm">
+            <div class="flex justify-between font-body-md">
+                <span class="text-on-surface-variant">Subtotal</span>
+                <span>${{ order.subtotal|number_format(2) }}</span>
+            </div>
+            <div class="flex justify-between font-body-md">
+                <span class="text-on-surface-variant">Shipping</span>
+                <span class="text-primary">Free</span>
+            </div>
+            <div class="h-px bg-outline-variant my-stack-sm"></div>
+            <div class="flex justify-between font-headline-md text-headline-md">
+                <span>Total</span>
+                <span>${{ order.total|number_format(2) }}</span>
+            </div>
+        </div>
+
+        <div class="h-px bg-outline-variant my-stack-md"></div>
+
+        <div>
+            <h4 class="font-label-md mb-stack-sm">Shipping To</h4>
+            <p class="text-body-md text-on-surface-variant">{{ order.shippingAddress.street }}</p>
+            <p class="text-body-md text-on-surface-variant">{{ order.shippingAddress.city }}, {{ order.shippingAddress.postalCode }}</p>
+            <p class="text-body-md text-on-surface-variant">{{ order.shippingAddress.country }}</p>
+        </div>
+    </div>
+
+    <div class="flex flex-col sm:flex-row gap-stack-md">
+        <a class="bg-primary text-on-primary px-8 py-3 rounded-xl font-label-md hover:opacity-90 transition-all flex items-center gap-2" href="{{ path('order_invoice', {reference: order.reference}) }}">
+            <span class="material-symbols-outlined text-lg">download</span>
+            Download Invoice
+        </a>
+        <a class="bg-surface-container-high text-on-surface px-8 py-3 rounded-xl font-label-md hover:bg-surface-container-highest transition-all flex items-center gap-2" href="{{ path('orders') }}">
+            View My Orders
+        </a>
+        <a class="px-8 py-3 rounded-xl border border-outline-variant text-on-surface-variant hover:bg-surface-container-low transition-all font-label-md" href="{{ path('products') }}">Continue Shopping</a>
+    </div>
+</div>
+{% endblock %}

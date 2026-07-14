@@ -1,0 +1,68 @@
+{% extends 'security/layout.html.twig' %}
+
+{% block title %}Create Account | Mac Store{% endblock %}
+
+{% block body %}
+<div class="w-full max-w-xl mx-auto px-margin-desktop py-section-gap">
+    <div class="bg-surface-container-low rounded-2xl p-8 md:p-10 shadow-sm border border-outline-variant">
+        <div class="text-center mb-stack-lg">
+            <h1 class="font-headline-xl text-headline-xl text-on-surface">Create Account</h1>
+            <p class="font-body-md text-on-surface-variant mt-2">Join Mac Store today.</p>
+        </div>
+
+        {% for flash in app.flashes('success') %}
+            <div class="bg-primary-container text-on-primary-container p-4 rounded-xl mb-stack-md font-body-md">
+                {{ flash }}
+            </div>
+        {% endfor %}
+
+        {{ form_start(registrationForm, {'attr': {'class': 'flex flex-col gap-stack-md'}}) }}
+
+            {% if form_errors(registrationForm) %}
+                <div class="bg-error-container text-on-error-container p-4 rounded-xl mb-stack-md font-body-md">
+                    {{ form_errors(registrationForm) }}
+                </div>
+            {% endif %}
+
+            <div class="grid grid-cols-2 gap-stack-md">
+                <div class="flex flex-col gap-stack-sm">
+                    {{ form_label(registrationForm.firstname, null, {'label_attr': {'class': 'font-label-md text-label-md text-on-surface'}}) }}
+                    {{ form_widget(registrationForm.firstname, {'attr': {'class': 'px-4 py-3 rounded-xl border-none bg-surface-container-highest focus:ring-2 focus:ring-primary outline-none transition-all', 'placeholder': 'John'}}) }}
+                    {{ form_errors(registrationForm.firstname) }}
+                </div>
+                <div class="flex flex-col gap-stack-sm">
+                    {{ form_label(registrationForm.lastname, null, {'label_attr': {'class': 'font-label-md text-label-md text-on-surface'}}) }}
+                    {{ form_widget(registrationForm.lastname, {'attr': {'class': 'px-4 py-3 rounded-xl border-none bg-surface-container-highest focus:ring-2 focus:ring-primary outline-none transition-all', 'placeholder': 'Doe'}}) }}
+                    {{ form_errors(registrationForm.lastname) }}
+                </div>
+            </div>
+
+            <div class="flex flex-col gap-stack-sm">
+                {{ form_label(registrationForm.email, null, {'label_attr': {'class': 'font-label-md text-label-md text-on-surface'}}) }}
+                {{ form_widget(registrationForm.email, {'attr': {'class': 'px-4 py-3 rounded-xl border-none bg-surface-container-highest focus:ring-2 focus:ring-primary outline-none transition-all', 'placeholder': 'you@example.com'}}) }}
+                {{ form_errors(registrationForm.email) }}
+            </div>
+
+            <div class="flex flex-col gap-stack-sm">
+                {{ form_label(registrationForm.plainPassword.first, null, {'label_attr': {'class': 'font-label-md text-label-md text-on-surface'}}) }}
+                {{ form_widget(registrationForm.plainPassword.first, {'attr': {'class': 'px-4 py-3 rounded-xl border-none bg-surface-container-highest focus:ring-2 focus:ring-primary outline-none transition-all', 'placeholder': 'Create a strong password'}}) }}
+                {{ form_errors(registrationForm.plainPassword.first) }}
+            </div>
+
+            <div class="flex flex-col gap-stack-sm">
+                {{ form_label(registrationForm.plainPassword.second, null, {'label_attr': {'class': 'font-label-md text-label-md text-on-surface'}}) }}
+                {{ form_widget(registrationForm.plainPassword.second, {'attr': {'class': 'px-4 py-3 rounded-xl border-none bg-surface-container-highest focus:ring-2 focus:ring-primary outline-none transition-all', 'placeholder': 'Repeat your password'}}) }}
+                {{ form_errors(registrationForm.plainPassword.second) }}
+            </div>
+
+            <button class="w-full bg-primary text-on-primary py-3 rounded-xl font-label-md hover:opacity-90 transition-all mt-stack-sm" type="submit">Create Account</button>
+
+        {{ form_end(registrationForm) }}
+
+        <p class="text-center font-body-md text-on-surface-variant mt-stack-lg">
+            Already have an account?
+            <a class="text-primary hover:underline" href="{{ path('login') }}">Sign in</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

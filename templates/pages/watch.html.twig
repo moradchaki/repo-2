@@ -1,0 +1,52 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Watch | Mac Store{% endblock %}
+
+{% block body %}
+<section class="relative min-h-[600px] flex items-center justify-center overflow-hidden bg-surface-container-lowest">
+    <div class="max-w-[1200px] mx-auto px-margin-desktop w-full grid grid-cols-1 lg:grid-cols-2 gap-gutter items-center z-10">
+        <div class="flex flex-col gap-stack-md">
+            <span class="font-label-md text-label-md text-primary tracking-widest uppercase">Apple Watch</span>
+            <h1 class="font-display-lg text-display-lg text-on-surface leading-tight">The future of<br><span class="text-primary-container">health is on you.</span></h1>
+            <p class="font-body-lg text-body-lg text-on-surface-variant max-w-md">Advanced health sensors, a brilliant always-on display, and the fitness companion that keeps you moving.</p>
+            <div class="flex gap-stack-md mt-stack-lg">
+                <button class="px-8 py-3 bg-primary-container text-on-primary rounded-full font-label-md hover:opacity-90 transition-all shadow-md">Buy Watch</button>
+                <button class="px-8 py-3 bg-secondary-container text-on-secondary-container rounded-full font-label-md hover:bg-surface-variant transition-all">Learn More</button>
+            </div>
+        </div>
+        <div class="relative h-[450px] lg:h-[550px] flex items-center justify-center">
+            <img class="w-full h-full object-contain drop-shadow-2xl scale-110" alt="Apple Watch Ultra" src="https://images.unsplash.com/photo-1696660760822-833afde62f94?w=800&auto=format" />
+        </div>
+    </div>
+</section>
+
+<section class="py-section-gap bg-background">
+    <div class="max-w-[1200px] mx-auto px-margin-desktop">
+        <twig:section_header title="Explore the lineup." />
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+            {% for product in products %}
+                <twig:product_card :product="product" />
+            {% else %}
+                <p class="col-span-full text-center text-on-surface-variant py-12">No products available.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="py-section-gap bg-inverse-surface text-inverse-on-surface">
+    <div class="max-w-[1200px] mx-auto px-margin-desktop grid grid-cols-1 lg:grid-cols-2 gap-gutter items-center">
+        <div class="flex flex-col gap-stack-md">
+            <h2 class="font-headline-xl text-headline-xl">Health at a glance.</h2>
+            <p class="font-body-lg text-body-lg text-outline-variant">Apple Watch is the ultimate device for a healthy life. With features like blood oxygen monitoring, ECG, and sleep tracking.</p>
+            <ul class="flex flex-col gap-stack-md mt-stack-md">
+                <twig:feature_item text="Blood oxygen sensor" />
+                <twig:feature_item text="ECG app" />
+                <twig:feature_item text="Sleep stages tracking" />
+            </ul>
+        </div>
+        <div class="relative h-[400px] flex items-center justify-center">
+            <img class="w-full h-full object-contain" alt="Apple Watch health features" src="https://images.unsplash.com/photo-1687078426457-89ce2b562eaf?w=800&auto=format" />
+        </div>
+    </div>
+</section>
+{% endblock %}

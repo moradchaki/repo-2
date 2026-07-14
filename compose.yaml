@@ -1,0 +1,69 @@
+services:
+  php:
+    user: '${USER_ID}:${GROUP_ID}'
+    build: ./docker/php
+    volumes:
+      - .:/var/www:delegated
+    depends_on:
+      - database
+    environment:
+      DATABASE_URL: "mysql://root:root@database:3306/cars?serverVersion=10.11.2-MariaDB&charset=utf8mb4"
+    networks:
+      - app_network
+
+  nginx:
+    build: ./docker/nginx
+    ports:
+      - "8000:80"
+    volumes:
+      - ./public:/var/www/public:delegated
+    depends_on:
+      - php
+    networks:
+      - app_network
+
+  database:
+    image: mariadb:10.11.2
+    environment:
+      MARIADB_USER: root
+      MARIADB_ROOT_PASSWORD: root
+      MARIADB_DATABASE: macs
+      MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: 'no'
+    ports:
+      - "3307:3306"
+    volumes:
+      - database_data:/var/lib/mysql:rw
+      - ./var/mysql:/var/www/var
+    networks:
+      - app_network
+
+  adminer:
+    image: adminer:latest
+    depends_on:
+      - database
+    environment:
+      APP_ENV: dev
+      ADMINER_DESIGN: pepa-linha
+      ADMINER_DEFAULT_SERVER:
+    ports:
+      - "8082:8080"
+    networks:
+      - app_network
+
+  mailer:
+    image: axllent/mailpit
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+    environment:
+      MP_SMTP_AUTH_ACCEPT_ANY: 1
+      MP_SMTP_AUTH_ALLOW_INSECURE: 1
+    networks:
+      - app_network
+
+networks:
+  app_network:
+
+volumes:
+  database_data:
+

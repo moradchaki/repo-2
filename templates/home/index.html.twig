@@ -1,0 +1,136 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mac Store | Premium Apple Experience{% endblock %}
+
+{% block body %}
+    <section class="relative min-h-[921px] flex items-center justify-center overflow-hidden bg-surface-container-lowest">
+        <div class="max-w-[1200px] mx-auto px-margin-desktop w-full grid grid-cols-1 lg:grid-cols-2 gap-gutter items-center z-10">
+            <div class="flex flex-col gap-stack-md animate-fade-in-up">
+                <span class="font-label-md text-label-md text-primary tracking-widest uppercase">New Release</span>
+                <h1 class="font-display-lg text-display-lg text-on-surface leading-tight">MacBook Pro.<br /><span class="text-primary-container">Mind-blowing M3.</span></h1>
+                <p class="font-body-lg text-body-lg text-on-surface-variant max-w-md">The most advanced chips ever built for a personal computer. Now in a striking Space Black finish.</p>
+                <div class="flex gap-stack-md mt-stack-lg">
+                    <button class="px-8 py-3 bg-primary-container text-on-primary rounded-full font-label-md hover:opacity-90 transition-all shadow-md">Buy Now</button>
+                    <button class="px-8 py-3 bg-secondary-container text-on-secondary-container rounded-full font-label-md hover:bg-surface-variant transition-all">Learn More</button>
+                </div>
+            </div>
+            <div class="relative h-[500px] lg:h-[600px] flex items-center justify-center">
+                <img class="w-full h-full object-contain drop-shadow-2xl scale-110 lg:scale-125"
+                    alt="MacBook Pro in Space Black at 45-degree angle on white surface"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIBVIF1_IFYElaEVw1AMIJ3JYo5JViARajxtoQhvOqAeTumi8_o-yR21GDLatRi_At7x-n5bYsJ1oiqpA96I7TWPcRtg8qKCDgk2Gm1nuGzKxYYJAuevit1JWkAsGhj_as0tsp7JwXPb-_rfn-m4QS4dXboO9Y1_tZKGljDWo85YACEO9agSqcrnC57_GEc-3h-9g1dfaIJEHOMORwF6TqUije6hZ3XCZmVv23Fm5keWP71FcViRiipw1K6zK6w3NUW5ncyvgpIepD" />
+            </div>
+        </div>
+    </section>
+
+    <section class="py-section-gap bg-inverse-surface text-inverse-on-surface overflow-hidden">
+        <div class="max-w-[1200px] mx-auto px-margin-desktop text-center flex flex-col items-center gap-stack-lg">
+            <div class="w-32 h-32 mb-stack-md">
+                <img class="w-full h-full object-contain"
+                    alt="Apple M3 silicon chip glowing with internal circuitry"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZBxNgFv1m2SqNcGEVVr4ykvn8I3Y57XNEDvUm_aUKxbzLnymySKke7PZ14N2y0CRxRqB-dKG3WK9KKcQV3slUUQx_a441O450P3gUTaggWrWTsnJr6vS7lyzj2JG40nYizWWPTbCQoJD1uF4YkThrTJmCxH2wG_HgzJQ_lnRbFfYGiqf3RICy-U8N_OxsBtLsVB2dI4eTBiRFhiD9zTi433Edm0GG2mnHLX_4AxyIonL-h2rfSbQLAHWaQkKFH_poBy5OKdX9WDyX" />
+            </div>
+            <h2 class="font-headline-xl text-headline-xl max-w-2xl">M3. Three giant leaps.</h2>
+            <p class="font-body-lg text-body-lg text-outline-variant max-w-3xl mx-auto">M3, M3 Pro, and M3 Max represent the biggest breakthrough in graphics architecture for Apple silicon. A faster, more efficient GPU features Dynamic Caching and brings hardware-accelerated ray tracing to Mac.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter w-full mt-stack-lg">
+                <div class="p-8 rounded-xl bg-surface-container-highest/10 backdrop-blur-md border border-white/5 flex flex-col items-center gap-stack-sm">
+                    <span class="text-primary-fixed text-4xl font-bold">11-core</span>
+                    <p class="text-label-md text-outline-variant">CPU performance</p>
+                </div>
+                <div class="p-8 rounded-xl bg-surface-container-highest/10 backdrop-blur-md border border-white/5 flex flex-col items-center gap-stack-sm">
+                    <span class="text-primary-fixed text-4xl font-bold">14-core</span>
+                    <p class="text-label-md text-outline-variant">GPU architecture</p>
+                </div>
+                <div class="p-8 rounded-xl bg-surface-container-highest/10 backdrop-blur-md border border-white/5 flex flex-col items-center gap-stack-sm">
+                    <span class="text-primary-fixed text-4xl font-bold">18GB</span>
+                    <p class="text-label-md text-outline-variant">Unified memory</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-section-gap bg-background">
+        <div class="max-w-[1200px] mx-auto px-margin-desktop">
+            <div class="flex justify-between items-end mb-stack-lg">
+                <div>
+                    <h2 class="font-headline-xl text-headline-xl">Explore the lineup.</h2>
+                    <p class="font-body-md text-on-surface-variant">Find the perfect Mac for your workflow.</p>
+                </div>
+                <a class="text-primary font-label-md flex items-center gap-1 hover:underline" href="#">View all models <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-6 md:grid-rows-2 gap-gutter h-[800px] md:h-[600px]">
+                <div class="md:col-span-4 md:row-span-2 group relative overflow-hidden rounded-xl bg-surface-container-low transition-all hover:shadow-2xl">
+                    <div class="absolute inset-0 p-stack-lg z-10 pointer-events-none">
+                        <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Portable Power</span>
+                        <h3 class="font-headline-lg text-headline-lg mt-2">MacBook Air</h3>
+                        <p class="font-body-md text-on-surface-variant mt-2 max-w-xs">Strikingly thin and fast so you can work, play, or create anywhere.</p>
+                    </div>
+                    <img class="absolute bottom-0 right-0 w-3/4 h-3/4 object-contain translate-y-12 translate-x-12 group-hover:scale-105 transition-transform duration-700"
+                        alt="MacBook Air in Midnight finish side-profile"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMKs75VzR9JYUPDCqX8HBrjXb1lJh0PN4GWhHMEId5lwSCIXX9UzvUjwQd5LTEaRbGycJ54tviNc940_oxkStNiMNN_Aqo7ycKx_GuwoOybJAi6I-tUIltDi1zjjRn78a0gQhw7QLV-TfvHnrytqOSw5KB2YTQ8g4dMhuZ87paEXn6egHtpcUjjAxBn6AgizP3H2LXOM9VndYFNpry1YIvA8Neij62SSJpAKsCz4pUt9-e_mt__z0np-DcdUnUCSF7mQ4WApVjkaGU" />
+                    <div class="absolute bottom-stack-lg left-stack-lg z-10">
+                        <button class="bg-primary text-on-primary px-6 py-2 rounded-full font-label-md">Learn more</button>
+                    </div>
+                </div>
+                <div class="md:col-span-2 md:row-span-1 group relative overflow-hidden rounded-xl bg-white border border-outline-variant transition-all hover:shadow-2xl">
+                    <div class="p-stack-md">
+                        <h3 class="font-headline-md text-headline-md">Mac Studio</h3>
+                        <p class="text-label-md text-on-surface-variant">Performance powerhouse.</p>
+                    </div>
+                    <img class="absolute bottom-0 right-0 w-1/2 h-1/2 object-contain group-hover:scale-110 transition-transform duration-500"
+                        alt="Mac Studio on desk with ambient lighting"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrQrkoa_l8HS2WfFZwkWEl4vukuqjEy3HK_DcRXeYevuF0RHtxQCg0gbbVa4HS4sZlP2R7jy1vQ48NEOQUBLW11eK6DOM9HvMrUb5jXlmFLcKfznDWqFYrwh0EqgmZVJO7hwV3YBK29ag08mg5k3ZiSW25w3p7MAI4MVgA1qEeIWOgeFFGH6z5KtLv6VSc4UbwfxOtDRAahSCtVU2jc56srnkXMcqQWE4ghIVd0WyP6p0jTKZp7N7nGug2d7R8jKi3YO18HfKg-G3j" />
+                </div>
+                <div class="md:col-span-2 md:row-span-1 group relative overflow-hidden rounded-xl bg-surface-container-highest transition-all hover:shadow-2xl">
+                    <div class="p-stack-md">
+                        <h3 class="font-headline-md text-headline-md">iMac</h3>
+                        <p class="text-label-md text-on-surface-variant">All in one. All in color.</p>
+                    </div>
+                    <img class="absolute bottom-0 right-0 w-3/4 h-3/4 object-contain group-hover:-rotate-3 transition-transform duration-500"
+                        alt="iMacs in green, yellow, and orange"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxXvjh7kKBIeYlc869GidUyT2LuibWtqDPS6scQ44RiZo9btTaOjF-qZYC7nFgJvViW6Qpn9oTUm9Kboy65RWLYdm9kAzdgHLA0QPCjEs59ndQmdLLpigAbUqad6A40nbds0Jr0xfIGGZs6ZzvWAJ2YtE9Oj_RdGZhyqpkuDxlnJdJGLLNzXE2U-Mx3fDO6v9ZKcXU8kVNsMQLw-Xx-z4gFb4szP5-wz_IpUS5t77jxIxlRAmGDN_I8SuxmWBmAnHn-meVljHukNSl" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-section-gap relative overflow-hidden">
+        <div class="max-w-[1200px] mx-auto px-margin-desktop grid grid-cols-1 lg:grid-cols-2 gap-section-gap items-center">
+            <div class="relative order-2 lg:order-1">
+                <div class="aspect-square rounded-full bg-primary-fixed/30 blur-3xl absolute inset-0 -z-10"></div>
+                <img class="w-full h-auto object-contain"
+                    alt="MacBook Pro internal cooling system exploded view"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_90cKRkEIRMKnfG4AdXK8hslPD3dZIhh73nAU4PK5NJsblg8fG5FOUiFWWzIvTVxdGpsBCQ7lrU7X5p25zHJYitaf8dU3z94FFapqiylzS3PsZrblDyBSbbKrp0UCvFlZUfoWmwVb8eLw1qf-jKEun8Aso6XgNS2TUoLhTi3R4AROSl4SPmgB26gNYxNGFzh5F_0C8qB28l03dFdmBLaqgi9XisZnCIjq7ZsaUJiD1vumYIDlCHdkSQWapeY3rl-52npW6c6GTkNy" />
+            </div>
+            <div class="flex flex-col gap-stack-md order-1 lg:order-2">
+                <h2 class="font-headline-xl text-headline-xl text-on-surface">Pro to the max.</h2>
+                <p class="font-body-lg text-body-lg text-on-surface-variant">A pro laptop should be capable of everything. MacBook Pro features the longest battery life ever in a Mac — up to 22 hours. That efficiency is the magic of Apple silicon.</p>
+                <ul class="flex flex-col gap-stack-md mt-stack-md">
+                    <li class="flex items-start gap-stack-sm">
+                        <span class="material-symbols-outlined text-primary" data-icon="check_circle">check_circle</span>
+                        <span class="font-body-md">Up to 128GB of unified memory</span>
+                    </li>
+                    <li class="flex items-start gap-stack-sm">
+                        <span class="material-symbols-outlined text-primary" data-icon="check_circle">check_circle</span>
+                        <span class="font-body-md">Liquid Retina XDR display</span>
+                    </li>
+                    <li class="flex items-start gap-stack-sm">
+                        <span class="material-symbols-outlined text-primary" data-icon="check_circle">check_circle</span>
+                        <span class="font-body-md">1080p FaceTime HD camera</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-section-gap bg-surface-container-low">
+        <div class="max-w-[800px] mx-auto px-margin-desktop text-center flex flex-col items-center gap-stack-lg">
+            <h2 class="font-display-lg-mobile text-display-lg-mobile md:text-headline-xl">Stay ahead of the curve.</h2>
+            <p class="font-body-lg text-body-lg text-on-surface-variant">Get the latest news on product launches, exclusive offers, and expert tips delivered to your inbox.</p>
+            <form class="flex flex-col sm:flex-row w-full gap-stack-sm mt-stack-sm">
+                <input class="flex-grow px-6 py-4 rounded-xl border-none bg-surface-container-highest focus:ring-2 focus:ring-primary outline-none transition-all" placeholder="Enter your email address" type="email" />
+                <button class="bg-primary text-on-primary px-10 py-4 rounded-xl font-label-md hover:opacity-90 transition-all" type="submit">Subscribe</button>
+            </form>
+            <p class="text-label-sm text-on-secondary-fixed-variant">By subscribing, you agree to our Privacy Policy and Terms of Service.</p>
+        </div>
+    </section>
+{% endblock %}

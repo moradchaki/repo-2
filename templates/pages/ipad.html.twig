@@ -1,0 +1,52 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}iPad | Mac Store{% endblock %}
+
+{% block body %}
+<section class="relative min-h-[600px] flex items-center justify-center overflow-hidden bg-surface-container-lowest">
+    <div class="max-w-[1200px] mx-auto px-margin-desktop w-full grid grid-cols-1 lg:grid-cols-2 gap-gutter items-center z-10">
+        <div class="flex flex-col gap-stack-md">
+            <span class="font-label-md text-label-md text-primary tracking-widest uppercase">iPad</span>
+            <h1 class="font-display-lg text-display-lg text-on-surface leading-tight">Your next computer.<br><span class="text-primary-container">Is not a computer.</span></h1>
+            <p class="font-body-lg text-body-lg text-on-surface-variant max-w-md">The versatility of a laptop, the ease of a tablet, and the power of Apple silicon. iPad is unlike anything else.</p>
+            <div class="flex gap-stack-md mt-stack-lg">
+                <button class="px-8 py-3 bg-primary-container text-on-primary rounded-full font-label-md hover:opacity-90 transition-all shadow-md">Buy iPad</button>
+                <button class="px-8 py-3 bg-secondary-container text-on-secondary-container rounded-full font-label-md hover:bg-surface-variant transition-all">Learn More</button>
+            </div>
+        </div>
+        <div class="relative h-[400px] lg:h-[500px] flex items-center justify-center">
+            <img class="w-full h-full object-contain drop-shadow-2xl scale-110" alt="iPad Pro with Apple Pencil" src="https://images.unsplash.com/photo-1585790051609-09928c362a42?w=800&auto=format" />
+        </div>
+    </div>
+</section>
+
+<section class="py-section-gap bg-background">
+    <div class="max-w-[1200px] mx-auto px-margin-desktop">
+        <twig:section_header title="Explore the lineup." />
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+            {% for product in products %}
+                <twig:product_card :product="product" />
+            {% else %}
+                <p class="col-span-full text-center text-on-surface-variant py-12">No products available.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="py-section-gap bg-inverse-surface text-inverse-on-surface">
+    <div class="max-w-[1200px] mx-auto px-margin-desktop grid grid-cols-1 lg:grid-cols-2 gap-gutter items-center">
+        <div class="flex flex-col gap-stack-md">
+            <h2 class="font-headline-xl text-headline-xl">Why iPad.</h2>
+            <p class="font-body-lg text-body-lg text-outline-variant">iPadOS, Apple Pencil, and the incredible power of Apple silicon make iPad the ultimate device for work, creativity, and play.</p>
+            <ul class="flex flex-col gap-stack-md mt-stack-md">
+                <twig:feature_item text="Liquid Retina XDR display" />
+                <twig:feature_item text="Apple Pencil hover experience" />
+                <twig:feature_item text="All-day battery life" />
+            </ul>
+        </div>
+        <div class="relative h-[400px] flex items-center justify-center">
+            <img class="w-full h-full object-contain" alt="iPad Pro with Magic Keyboard" src="https://images.unsplash.com/photo-1548874468-025d0edfdf8b?w=800&auto=format" />
+        </div>
+    </div>
+</section>
+{% endblock %}

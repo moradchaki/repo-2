@@ -1,0 +1,109 @@
+{% extends 'security/layout.html.twig' %}
+
+{% block title %}Dashboard | Mac Store
+{% endblock %}
+
+{% block body %}
+	<div class="w-full max-w-[1200px] mx-auto px-margin-desktop py-section-gap flex gap-gutter">
+		<aside class="w-64 shrink-0 flex flex-col gap-stack-sm">
+			<div class="p-4 rounded-xl bg-surface-container-lowest border border-outline-variant">
+				<div class="flex items-center gap-3 mb-stack-md pb-stack-md border-b border-outline-variant">
+					<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary font-label-md">
+						{{ app.user.firstname|first|default(app.user.email|first)|upper }}
+					</div>
+					<div class="flex flex-col">
+						<span class="font-label-md text-label-md text-on-surface">{{ app.user.fullname }}</span>
+						<span class="text-label-sm text-on-surface-variant">{{ app.user.email }}</span>
+					</div>
+				</div>
+				<nav class="flex flex-col gap-stack-sm">
+					<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl {{ app.current_route == 'dashboard' ? 'bg-primary-container text-on-primary-container' : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface' }} transition-all" href="{{ path('dashboard') }}">
+						<span class="material-symbols-outlined text-lg">dashboard</span>
+						<span class="font-label-md">Dashboard</span>
+					</a>
+					<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl {{ app.current_route starts with 'admin_product' ? 'bg-primary-container text-on-primary-container' : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface' }} transition-all" href="{{ path('admin_products') }}">
+						<span class="material-symbols-outlined text-lg">inventory_2</span>
+						<span class="font-label-md">Products</span>
+					</a>
+					<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl {{ app.current_route == 'orders' ? 'bg-primary-container text-on-primary-container' : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface' }} transition-all" href="{{ path('orders') }}">
+						<span class="material-symbols-outlined text-lg">local_shipping</span>
+						<span class="font-label-md">Orders</span>
+					</a>
+					<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl {{ app.current_route == 'order_invoice' ? 'bg-primary-container text-on-primary-container' : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface' }} transition-all" href="{{ path('orders') }}">
+						<span class="material-symbols-outlined text-lg">receipt_long</span>
+						<span class="font-label-md">Invoices</span>
+					</a>
+					<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl {{ app.current_route == 'cart' ? 'bg-primary-container text-on-primary-container' : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface' }} transition-all" href="{{ path('cart') }}">
+						<span class="material-symbols-outlined text-lg">shopping_cart</span>
+						<span class="font-label-md">Cart</span>
+					</a>
+					<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl {{ app.current_route == 'account' ? 'bg-primary-container text-on-primary-container' : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface' }} transition-all" href="{{ path('account') }}">
+						<span class="material-symbols-outlined text-lg">manage_accounts</span>
+						<span class="font-label-md">Account</span>
+					</a>
+					<hr class="border-outline-variant my-stack-sm"/>
+					<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" href="{{ path('home') }}">
+						<span class="material-symbols-outlined text-lg">store</span>
+						<span class="font-label-md">Visit Store</span>
+					</a>
+					<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" href="{{ path('logout') }}">
+						<span class="material-symbols-outlined text-lg">logout</span>
+						<span class="font-label-md">Sign Out</span>
+					</a>
+				</nav>
+			</div>
+		</aside>
+
+		<div class="flex-1 min-w-0">
+			<div class="flex items-center justify-between mb-stack-lg">
+				<div>
+					<h1 class="font-headline-xl text-headline-xl">Dashboard</h1>
+					<p class="font-body-md text-on-surface-variant">Overview of your store.</p>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter mb-stack-lg">
+				<div class="p-6 rounded-xl bg-surface-container-low">
+					<span class="material-symbols-outlined text-primary text-2xl mb-stack-sm">shopping_bag</span>
+					<p class="text-label-sm text-on-surface-variant uppercase tracking-widest">Total Orders</p>
+					<p class="font-headline-lg text-headline-lg mt-1">{{ totalOrders }}</p>
+				</div>
+				<div class="p-6 rounded-xl bg-surface-container-low">
+					<span class="material-symbols-outlined text-primary text-2xl mb-stack-sm">people</span>
+					<p class="text-label-sm text-on-surface-variant uppercase tracking-widest">Customers</p>
+					<p class="font-headline-lg text-headline-lg mt-1">{{ totalCustomers }}</p>
+				</div>
+				<div class="p-6 rounded-xl bg-surface-container-low">
+					<span class="material-symbols-outlined text-primary text-2xl mb-stack-sm">inventory_2</span>
+					<p class="text-label-sm text-on-surface-variant uppercase tracking-widest">Products</p>
+					<p class="font-headline-lg text-headline-lg mt-1">{{ totalProducts }}</p>
+				</div>
+				<div class="p-6 rounded-xl bg-surface-container-low">
+					<span class="material-symbols-outlined text-primary text-2xl mb-stack-sm">trending_up</span>
+					<p class="text-label-sm text-on-surface-variant uppercase tracking-widest">Revenue</p>
+					<p class="font-headline-lg text-headline-lg mt-1">${{ revenue }}</p>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
+				<div class="p-6 rounded-xl bg-surface-container-lowest border border-outline-variant">
+					<h2 class="font-headline-md text-headline-md mb-stack-md">Recent Activity</h2>
+					<p class="text-body-md text-on-surface-variant">No recent activity.</p>
+				</div>
+				<div class="p-6 rounded-xl bg-surface-container-lowest border border-outline-variant">
+					<h2 class="font-headline-md text-headline-md mb-stack-md">Quick Actions</h2>
+					<div class="flex flex-col gap-stack-sm">
+						<a class="flex items-center gap-3 p-3 rounded-xl bg-surface-container-high hover:bg-surface-variant transition-all" href="{{ path('account') }}">
+							<span class="material-symbols-outlined text-primary">manage_accounts</span>
+							<span class="font-body-md">Manage Account</span>
+						</a>
+						<a class="flex items-center gap-3 p-3 rounded-xl bg-surface-container-high hover:bg-surface-variant transition-all" href="{{ path('home') }}">
+							<span class="material-symbols-outlined text-primary">store</span>
+							<span class="font-body-md">Visit Store</span>
+						</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+{% endblock %}

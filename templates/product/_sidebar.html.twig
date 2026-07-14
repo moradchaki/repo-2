@@ -1,0 +1,32 @@
+<aside class="w-64 shrink-0 hidden lg:block">
+    <div class="p-4 rounded-xl bg-surface-container-lowest border border-outline-variant sticky top-24">
+        <nav class="flex flex-col gap-stack-sm">
+            <span class="text-label-sm text-on-surface-variant uppercase tracking-widest px-3">Management</span>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl {{ app.current_route starts with 'admin_product' ? 'bg-primary-container text-on-primary-container' : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface' }} transition-all" href="{{ path('admin_products') }}">
+                <span class="material-symbols-outlined text-lg">inventory_2</span>
+                <span class="font-label-md">Products</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" href="{{ path('orders') }}">
+                <span class="material-symbols-outlined text-lg">local_shipping</span>
+                <span class="font-label-md">Orders</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl {{ app.current_route == 'order_invoice' ? 'bg-primary-container text-on-primary-container' : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface' }} transition-all" href="{{ path('orders') }}">
+                <span class="material-symbols-outlined text-lg">receipt_long</span>
+                <span class="font-label-md">Invoices</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" href="{{ path('cart') }}">
+                <span class="material-symbols-outlined text-lg">shopping_cart</span>
+                <span class="font-label-md">Cart</span>
+            </a>
+            <hr class="border-outline-variant my-stack-sm" />
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" href="{{ path('dashboard') }}">
+                <span class="material-symbols-outlined text-lg">dashboard</span>
+                <span class="font-label-md">Dashboard</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" href="{{ path('home') }}">
+                <span class="material-symbols-outlined text-lg">store</span>
+                <span class="font-label-md">Visit Store</span>
+            </a>
+        </nav>
+    </div>
+</aside>

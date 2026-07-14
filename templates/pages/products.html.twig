@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}All Products | Mac Store{% endblock %}
+
+{% block body %}
+<section class="py-section-gap bg-background min-h-screen">
+    <div class="max-w-[1200px] mx-auto px-margin-desktop">
+        <div class="mb-stack-lg">
+            <h1 class="font-headline-xl text-headline-xl">All Products</h1>
+            <p class="font-body-md text-on-surface-variant">{{ products|length }} product(s) available</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+            {% for product in products %}
+                <twig:product_card :product="product" />
+            {% else %}
+                <div class="col-span-full text-center py-24">
+                    <span class="material-symbols-outlined text-6xl text-on-surface-variant mb-stack-md">inventory_2</span>
+                    <h2 class="font-headline-md text-headline-md text-on-surface mb-stack-sm">No products available</h2>
+                    <p class="font-body-md text-on-surface-variant">Check back soon for new arrivals.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

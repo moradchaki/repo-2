@@ -1,0 +1,52 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}iPhone | Mac Store{% endblock %}
+
+{% block body %}
+<section class="relative min-h-[600px] flex items-center justify-center overflow-hidden bg-surface-container-lowest">
+    <div class="max-w-[1200px] mx-auto px-margin-desktop w-full grid grid-cols-1 lg:grid-cols-2 gap-gutter items-center z-10">
+        <div class="flex flex-col gap-stack-md">
+            <span class="font-label-md text-label-md text-primary tracking-widest uppercase">iPhone</span>
+            <h1 class="font-display-lg text-display-lg text-on-surface leading-tight">The ultimate<br><span class="text-primary-container">iPhone experience.</span></h1>
+            <p class="font-body-lg text-body-lg text-on-surface-variant max-w-md">The most powerful iPhone ever. A19 Bionic chip, pro camera system, and breathtaking design.</p>
+            <div class="flex gap-stack-md mt-stack-lg">
+                <button class="px-8 py-3 bg-primary-container text-on-primary rounded-full font-label-md hover:opacity-90 transition-all shadow-md">Buy iPhone</button>
+                <button class="px-8 py-3 bg-secondary-container text-on-secondary-container rounded-full font-label-md hover:bg-surface-variant transition-all">Learn More</button>
+            </div>
+        </div>
+        <div class="relative h-[500px] lg:h-[600px] flex items-center justify-center">
+            <img class="w-full h-full object-contain drop-shadow-2xl scale-110" alt="iPhone Pro in natural titanium" src="https://images.unsplash.com/photo-1760294300835-a531d4e0c63d?w=800&auto=format" />
+        </div>
+    </div>
+</section>
+
+<section class="py-section-gap bg-background">
+    <div class="max-w-[1200px] mx-auto px-margin-desktop">
+        <twig:section_header title="Explore the lineup." />
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+            {% for product in products %}
+                <twig:product_card :product="product" />
+            {% else %}
+                <p class="col-span-full text-center text-on-surface-variant py-12">No products available.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="py-section-gap bg-inverse-surface text-inverse-on-surface">
+    <div class="max-w-[1200px] mx-auto px-margin-desktop grid grid-cols-1 lg:grid-cols-2 gap-gutter items-center">
+        <div class="order-2 lg:order-1 relative h-[400px] flex items-center justify-center">
+            <img class="w-full h-full object-contain" alt="iPhone camera system" src="https://images.unsplash.com/photo-1762512949121-c1fc05b36e1a?w=800&auto=format" />
+        </div>
+        <div class="flex flex-col gap-stack-md order-1 lg:order-2">
+            <h2 class="font-headline-xl text-headline-xl">Pro camera system.</h2>
+            <p class="font-body-lg text-body-lg text-outline-variant">A powerful camera system that adapts to the moment. With a 48MP Main camera, telephoto with 5x optical zoom, and Night mode on every lens.</p>
+            <ul class="flex flex-col gap-stack-md mt-stack-md">
+                <twig:feature_item text="48MP Main camera with 24mm focal length" />
+                <twig:feature_item text="5x optical zoom telephoto" />
+                <twig:feature_item text="Action mode for smooth video" />
+            </ul>
+        </div>
+    </div>
+</section>
+{% endblock %}

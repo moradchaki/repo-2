@@ -1,0 +1,102 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Cart | Mac Store{% endblock %}
+
+{% block body %}
+<div class="max-w-[1200px] mx-auto px-margin-desktop py-section-gap min-h-screen">
+    <div class="flex items-center justify-between mb-stack-lg">
+        <div>
+            <h1 class="font-headline-xl text-headline-xl">Shopping Cart</h1>
+            <p class="font-body-md text-on-surface-variant">Review your items before checkout.</p>
+        </div>
+        <a class="text-on-surface-variant hover:text-primary transition-all font-label-md flex items-center gap-2" href="{{ path('products') }}">
+            <span class="material-symbols-outlined text-lg">arrow_back</span>
+            Continue Shopping
+        </a>
+    </div>
+
+    {% for flash in app.flashes('success') %}
+        <div class="bg-primary-container text-on-primary-container p-4 rounded-xl mb-stack-md font-body-md">{{ flash }}</div>
+    {% endfor %}
+
+    {% if not app.user %}
+        <div class="p-12 rounded-xl bg-surface-container-low border border-outline-variant text-center">
+            <span class="material-symbols-outlined text-5xl text-on-surface-variant mb-stack-md">shopping_cart</span>
+            <h2 class="font-headline-md text-headline-md mb-stack-sm">Sign in to view your cart</h2>
+            <p class="font-body-md text-on-surface-variant mb-stack-md">Please sign in to see the items in your cart.</p>
+            <a class="bg-primary text-on-primary px-8 py-3 rounded-xl font-label-md hover:opacity-90 transition-all inline-block" href="{{ path('login') }}">Sign In</a>
+        </div>
+    {% elseif not cart or cart.items|length == 0 %}
+        <div class="p-12 rounded-xl bg-surface-container-low border border-outline-variant text-center">
+            <span class="material-symbols-outlined text-5xl text-on-surface-variant mb-stack-md">shopping_cart</span>
+            <h2 class="font-headline-md text-headline-md mb-stack-sm">Your cart is empty</h2>
+            <p class="font-body-md text-on-surface-variant mb-stack-md">Looks like you haven't added anything yet.</p>
+            <a class="bg-primary text-on-primary px-8 py-3 rounded-xl font-label-md hover:opacity-90 transition-all inline-block" href="{{ path('products') }}">Browse Products</a>
+        </div>
+    {% else %}
+        {% set total = 0 %}
+        <div class="flex flex-col lg:flex-row gap-gutter">
+            <div class="flex-1 flex flex-col gap-stack-md">
+                {% for item in cart.items %}
+                    {% set subtotal = item.product.price * item.quantity %}
+                    {% set total = total + subtotal %}
+                    <div class="p-4 md:p-6 rounded-xl bg-surface-container-low border border-outline-variant flex flex-col sm:flex-row gap-4">
+                        <div class="w-full sm:w-24 h-24 rounded-xl bg-surface-container-highest flex items-center justify-center overflow-hidden shrink-0">
+                            {% if item.product.imageUrl %}
+                                <img class="w-full h-full object-contain" src="{{ item.product.imageUrl }}" alt="{{ item.product.name }}" />
+                            {% else %}
+                                <span class="material-symbols-outlined text-3xl text-on-surface-variant">inventory_2</span>
+                            {% endif %}
+                        </div>
+                        <div class="flex-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <a href="{{ path('product_show', {slug: item.product.slug}) }}" class="font-headline-md text-headline-md text-on-surface hover:text-primary transition-all">{{ item.product.name }}</a>
+                                <p class="text-label-sm text-on-surface-variant">${{ item.product.price|number_format(2) }} each</p>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <form method="post" action="{{ path('cart_update', {id: item.id}) }}" class="flex items-center gap-2">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('update_item_' ~ item.id) }}" />
+                                    <button type="submit" name="quantity" value="{{ item.quantity - 1 }}" class="w-8 h-8 rounded-lg border border-outline-variant flex items-center justify-center hover:bg-surface-container-high transition-all text-on-surface-variant" {{ item.quantity <= 1 ? 'disabled' : '' }}>&minus;</button>
+                                    <span class="w-8 text-center font-label-md">{{ item.quantity }}</span>
+                                    <button type="submit" name="quantity" value="{{ item.quantity + 1 }}" class="w-8 h-8 rounded-lg border border-outline-variant flex items-center justify-center hover:bg-surface-container-high transition-all text-on-surface-variant">+</button>
+                                </form>
+                                <span class="font-label-md text-label-md text-on-surface w-20 text-right">${{ subtotal|number_format(2) }}</span>
+                                <form method="post" action="{{ path('cart_remove', {id: item.id}) }}" onsubmit="return confirm('Remove this item?')">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('remove_item_' ~ item.id) }}" />
+                                    <button class="p-2 rounded-lg hover:bg-error-container transition-all" title="Remove">
+                                        <span class="material-symbols-outlined text-lg text-error">delete</span>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <div class="w-full lg:w-80 shrink-0">
+                <div class="p-6 rounded-xl bg-surface-container-low border border-outline-variant sticky top-24">
+                    <h3 class="font-headline-md text-headline-md mb-stack-md">Order Summary</h3>
+                    <div class="flex flex-col gap-stack-sm">
+                        <div class="flex justify-between font-body-md">
+                            <span class="text-on-surface-variant">Subtotal</span>
+                            <span>${{ total|number_format(2) }}</span>
+                        </div>
+                        <div class="flex justify-between font-body-md">
+                            <span class="text-on-surface-variant">Shipping</span>
+                            <span class="text-primary">Free</span>
+                        </div>
+                        <div class="h-px bg-outline-variant my-stack-sm"></div>
+                        <div class="flex justify-between font-headline-md text-headline-md">
+                            <span>Total</span>
+                            <span>${{ total|number_format(2) }}</span>
+                        </div>
+                    </div>
+                    <a class="block w-full bg-primary text-on-primary py-4 rounded-xl font-label-md hover:opacity-90 transition-all shadow-md mt-stack-lg text-center" href="{{ path('checkout') }}">
+                        Checkout
+                    </a>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

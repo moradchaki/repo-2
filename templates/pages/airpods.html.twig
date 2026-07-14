@@ -1,0 +1,52 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}AirPods | Mac Store{% endblock %}
+
+{% block body %}
+<section class="relative min-h-[600px] flex items-center justify-center overflow-hidden bg-surface-container-lowest">
+    <div class="max-w-[1200px] mx-auto px-margin-desktop w-full grid grid-cols-1 lg:grid-cols-2 gap-gutter items-center z-10">
+        <div class="flex flex-col gap-stack-md">
+            <span class="font-label-md text-label-md text-primary tracking-widest uppercase">AirPods</span>
+            <h1 class="font-display-lg text-display-lg text-on-surface leading-tight">Sound that<br><span class="text-primary-container">moves you.</span></h1>
+            <p class="font-body-lg text-body-lg text-on-surface-variant max-w-md">Adaptive Audio, personalized spatial audio, and a fit that feels like nothing. The most personal listening experience.</p>
+            <div class="flex gap-stack-md mt-stack-lg">
+                <button class="px-8 py-3 bg-primary-container text-on-primary rounded-full font-label-md hover:opacity-90 transition-all shadow-md">Buy AirPods</button>
+                <button class="px-8 py-3 bg-secondary-container text-on-secondary-container rounded-full font-label-md hover:bg-surface-variant transition-all">Learn More</button>
+            </div>
+        </div>
+        <div class="relative h-[400px] lg:h-[500px] flex items-center justify-center">
+            <img class="w-full h-full object-contain drop-shadow-2xl scale-110" alt="AirPods Pro with MagSafe Charging Case" src="https://images.unsplash.com/photo-1572569979132-b4f10c9ec185?w=800&auto=format" />
+        </div>
+    </div>
+</section>
+
+<section class="py-section-gap bg-background">
+    <div class="max-w-[1200px] mx-auto px-margin-desktop">
+        <twig:section_header title="Explore the lineup." />
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+            {% for product in products %}
+                <twig:product_card :product="product" />
+            {% else %}
+                <p class="col-span-full text-center text-on-surface-variant py-12">No products available.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="py-section-gap bg-inverse-surface text-inverse-on-surface">
+    <div class="max-w-[1200px] mx-auto px-margin-desktop grid grid-cols-1 lg:grid-cols-2 gap-gutter items-center">
+        <div class="order-2 lg:order-1 relative h-[400px] flex items-center justify-center">
+            <img class="w-full h-full object-contain" alt="AirPods features" src="https://images.unsplash.com/photo-1770292170233-5d9e235ec739?w=800&auto=format" />
+        </div>
+        <div class="flex flex-col gap-stack-md order-1 lg:order-2">
+            <h2 class="font-headline-xl text-headline-xl">Audio that adapts.</h2>
+            <p class="font-body-lg text-body-lg text-outline-variant">Adaptive Audio seamlessly blends Transparency and Active Noise Cancellation based on your environment. Personalized Spatial Audio places sound all around you.</p>
+            <ul class="flex flex-col gap-stack-md mt-stack-md">
+                <twig:feature_item text="Adaptive Audio" />
+                <twig:feature_item text="Personalized Spatial Audio" />
+                <twig:feature_item text="Up to 6 hours of battery life" />
+            </ul>
+        </div>
+    </div>
+</section>
+{% endblock %}

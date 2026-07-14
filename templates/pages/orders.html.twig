@@ -1,0 +1,75 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}My Orders | Mac Store
+{% endblock %}
+
+{% block body %}
+	<div class="max-w-[1200px] mx-auto px-margin-desktop py-section-gap min-h-screen">
+		<div class="flex items-center justify-between mb-stack-lg">
+			<div>
+				<h1 class="font-headline-xl text-headline-xl">My Orders</h1>
+				<p class="font-body-md text-on-surface-variant">{{ orders|length }}
+					order(s)</p>
+			</div>
+			<a class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-label-md hover:opacity-90 transition-all flex items-center gap-2" href="{{ path('products') }}">
+				<span class="material-symbols-outlined text-sm">add</span>
+				Shop More
+			</a>
+		</div>
+
+		{% if not app.user %}
+			<div class="p-12 rounded-xl bg-surface-container-low border border-outline-variant text-center">
+				<span class="material-symbols-outlined text-5xl text-on-surface-variant mb-stack-md">local_shipping</span>
+				<h2 class="font-headline-md text-headline-md mb-stack-sm">Sign in to view your orders</h2>
+				<p class="font-body-md text-on-surface-variant mb-stack-md">Please sign in to see your order history.</p>
+				<a class="bg-primary text-on-primary px-8 py-3 rounded-xl font-label-md hover:opacity-90 transition-all inline-block" href="{{ path('login') }}">Sign In</a>
+			</div>
+		{% elseif orders|length == 0 %}
+			<div class="p-12 rounded-xl bg-surface-container-low border border-outline-variant text-center">
+				<span class="material-symbols-outlined text-5xl text-on-surface-variant mb-stack-md">local_shipping</span>
+				<h2 class="font-headline-md text-headline-md mb-stack-sm">No orders yet</h2>
+				<p class="font-body-md text-on-surface-variant mb-stack-md">You haven't placed any orders yet.</p>
+				<a class="bg-primary text-on-primary px-8 py-3 rounded-xl font-label-md hover:opacity-90 transition-all inline-block" href="{{ path('products') }}">Start Shopping</a>
+			</div>
+		{% else %}
+			<div class="flex flex-col gap-stack-md">
+				{% for order in orders %}
+					<a href="{{ path('order_confirmation', {reference: order.reference}) }}" class="p-8 md:p-6 rounded-xl bg-surface-container-low border border-outline-variant hover:border-primary transition-all block">
+						<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+							<div>
+								<div class="flex items-center gap-3 mb-1">
+									<span class="font-headline-md text-headline-md">{{ order.reference }}</span>
+									<span class="text-label-sm px-3 py-0.5 rounded-full uppercase
+																																	                                    {% if order.status == 'pending' %}bg-surface-container-high text-on-surface-variant
+																																	                                    {% elseif order.status == 'confirmed' %}bg-primary-container text-primary
+																																	                                    {% elseif order.status == 'shipped' %}bg-primary-container text-primary
+																																	                                    {% elseif order.status == 'delivered' %}bg-primary-container text-primary
+																																	                                    {% else %}bg-surface-container-high text-on-surface-variant{% endif %}">
+										{{ order.status }}
+									</span>
+								</div>
+								<p class="text-label-sm text-on-surface-variant">{{ order.createdAt|date('M d, Y - H:i') }}</p>
+								<p class="text-label-sm text-on-surface-variant mt-1">{{ order.items|length }}
+									item(s)</p>
+							</div>
+						<div class="text-right">
+							<p class="font-headline-md text-headline-md">${{ order.total|number_format(2) }}</p>
+							<p class="text-label-sm text-on-surface-variant">{{ order.paymentStatus }}</p>
+							<div class="flex items-center gap-3 mt-2">
+								<a href="{{ path('order_invoice', {reference: order.reference}) }}" class="inline-flex items-center gap-1 text-label-sm text-primary hover:underline" onclick="event.stopPropagation()">
+									<span class="material-symbols-outlined text-sm">download</span>
+									Invoice
+								</a>
+								<a href="{{ path('order_devis', {reference: order.reference}) }}" class="inline-flex items-center gap-1 text-label-sm text-primary hover:underline" onclick="event.stopPropagation()">
+									<span class="material-symbols-outlined text-sm">description</span>
+									Devis
+								</a>
+							</div>
+						</div>
+						</div>
+					</a>
+				{% endfor %}
+			</div>
+		{% endif %}
+	</div>
+{% endblock %}

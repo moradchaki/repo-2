@@ -1,0 +1,154 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ product.name }} | Mac Store{% endblock %}
+
+{% block body %}
+<section class="min-h-screen bg-background py-section-gap">
+    <div class="max-w-[1200px] mx-auto px-margin-desktop">
+        <a href="{{ app.request.headers.get('referer', path('home')) }}" class="inline-flex items-center gap-2 text-on-surface-variant hover:text-primary transition-all mb-stack-lg font-label-md">
+            <span class="material-symbols-outlined">arrow_back</span>
+            Back
+        </a>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
+            <div class="relative bg-surface-container-low rounded-2xl p-12 flex items-center justify-center min-h-[400px] lg:min-h-[500px]">
+                {% if product.imageUrl %}
+                    <img class="w-full h-full max-w-md object-contain drop-shadow-2xl" alt="{{ product.name }}" src="{{ product.imageUrl }}" loading="lazy" />
+                {% else %}
+                    <div class="w-48 h-48 rounded-2xl bg-surface-container-highest flex items-center justify-center">
+                        <span class="material-symbols-outlined text-6xl text-on-surface-variant">inventory_2</span>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="flex flex-col gap-stack-lg">
+                <div class="flex flex-col gap-stack-sm">
+                    {% if product.categories|length > 0 %}
+                        <div class="flex gap-2 flex-wrap">
+                            {% for category in product.categories %}
+                                {% set route = category.slug in ['mac', 'ipad', 'iphone', 'watch', 'airpods'] ? path(category.slug) : '#' %}
+                                <a href="{{ route }}" class="text-label-sm text-primary uppercase tracking-widest font-label-sm hover:underline">{{ category.name }}</a>
+                                {% if not loop.last %}<span class="text-outline">·</span>{% endif %}
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                    <h1 class="font-headline-xl text-headline-xl text-on-surface">{{ product.name }}</h1>
+                    <p class="font-display-lg text-display-lg text-primary-container font-bold">${{ product.price|number_format(0) }}</p>
+                    {% if product.compareAtPrice %}
+                        <p class="text-label-md text-on-surface-variant line-through">${{ product.compareAtPrice|number_format(0) }}</p>
+                    {% endif %}
+                </div>
+
+                <div class="h-px bg-outline-variant"></div>
+
+                <div class="flex flex-col gap-stack-md">
+                    <p class="text-body-lg text-on-surface-variant leading-relaxed">{{ product.description }}</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-gutter">
+                    <div class="p-4 rounded-xl bg-surface-container-low flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary">inventory</span>
+                        <div>
+                            <p class="text-label-sm text-on-surface-variant">SKU</p>
+                            <p class="font-label-md text-label-md">{{ product.sku }}</p>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-surface-container-low flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary">package</span>
+                        <div>
+                            <p class="text-label-sm text-on-surface-variant">Stock</p>
+                            <p class="font-label-md text-label-md">
+                                {% if not product.isActive %}
+                                    <span class="text-on-surface-variant">Unavailable</span>
+                                {% elseif product.stock > 10 %}
+                                    <span class="text-on-surface">In Stock</span>
+                                {% elseif product.stock > 0 %}
+                                    <span class="text-error">Only {{ product.stock }} left</span>
+                                {% else %}
+                                    <span class="text-on-surface-variant">Out of Stock</span>
+                                {% endif %}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                {% if product.isActive and product.stock > 0 %}
+                    {% if product.stock <= 5 %}
+                        <div class="p-3 rounded-xl bg-error-container text-on-error-container flex items-center gap-2">
+                            <span class="material-symbols-outlined text-sm">priority_high</span>
+                            <p class="font-label-md">Only {{ product.stock }} left in stock — order soon.</p>
+                        </div>
+                    {% endif %}
+                    <div class="flex gap-stack-md">
+                        {% if app.user %}
+                            <form method="post" action="{{ path('cart_add', {id: product.id}) }}" class="flex-1">
+                                <button class="w-full bg-primary text-on-primary px-8 py-4 rounded-xl font-label-md hover:opacity-90 transition-all shadow-md flex items-center justify-center gap-2">
+                                    <span class="material-symbols-outlined">shopping_cart</span>
+                                    Add to Cart
+                                </button>
+                            </form>
+                        {% else %}
+                            <a class="flex-1 bg-primary text-on-primary px-8 py-4 rounded-xl font-label-md hover:opacity-90 transition-all shadow-md flex items-center justify-center gap-2" href="{{ path('login') }}">
+                                <span class="material-symbols-outlined">shopping_cart</span>
+                                Sign In to Buy
+                            </a>
+                        {% endif %}
+                        <a href="{{ path('product_devis', {slug: product.slug}) }}" class="px-4 py-4 rounded-xl border border-outline-variant text-on-surface-variant hover:bg-surface-container-low transition-all flex items-center gap-2" title="Download Devis">
+                            <span class="material-symbols-outlined">receipt_long</span>
+                        </a>
+                        <button class="px-4 py-4 rounded-xl border border-outline-variant text-on-surface-variant hover:bg-surface-container-low transition-all">
+                            <span class="material-symbols-outlined">favorite</span>
+                        </button>
+                    </div>
+                {% elseif not product.isActive %}
+                    <div class="p-4 rounded-xl bg-surface-container-high text-on-surface-variant flex items-center gap-3">
+                        <span class="material-symbols-outlined">block</span>
+                        <p class="font-label-md">This product is no longer available.</p>
+                    </div>
+                {% else %}
+                    <div class="p-4 rounded-xl bg-error-container text-on-error-container flex items-center gap-3">
+                        <span class="material-symbols-outlined">info</span>
+                        <p class="font-label-md">This product is out of stock.</p>
+                    </div>
+                {% endif %}
+
+                <div class="h-px bg-outline-variant"></div>
+
+                <div class="flex flex-col gap-stack-sm">
+                    <h3 class="font-headline-md text-headline-md">Key Features</h3>
+                    <ul class="flex flex-col gap-stack-sm text-body-md text-on-surface-variant">
+                        <li class="flex items-start gap-2">
+                            <span class="material-symbols-outlined text-primary text-sm mt-0.5">check_circle</span>
+                            Free delivery and free returns.
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="material-symbols-outlined text-primary text-sm mt-0.5">check_circle</span>
+                            Engineer the build with your product at apple.com.
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="material-symbols-outlined text-primary text-sm mt-0.5">check_circle</span>
+                            Pay monthly at 0% APR with Apple Card.
+                        </li>
+                    </ul>
+                </div>
+
+                {% if product.reviews|length > 0 %}
+                    <div class="h-px bg-outline-variant"></div>
+                    <div class="flex flex-col gap-stack-sm">
+                        <h3 class="font-headline-md text-headline-md">Reviews ({{ product.reviews|length }})</h3>
+                        {% for review in product.reviews %}
+                            <div class="p-4 rounded-xl bg-surface-container-low">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="font-label-md">{{ review.user.name }}</span>
+                                    <span class="text-label-sm text-on-surface-variant">{{ review.createdAt|date('M d, Y') }}</span>
+                                </div>
+                                <p class="text-body-md text-on-surface-variant">{{ review.comment }}</p>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

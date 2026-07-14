@@ -1,0 +1,42 @@
+{% extends 'security/layout.html.twig' %}
+
+{% block title %}Sign In | Mac Store{% endblock %}
+
+{% block body %}
+<div class="w-full max-w-lg mx-auto px-margin-desktop py-section-gap">
+    <div class="bg-surface-container-low rounded-2xl p-8 md:p-10 shadow-sm border border-outline-variant">
+        <div class="text-center mb-stack-lg">
+            <h1 class="font-headline-xl text-headline-xl text-on-surface">Sign In</h1>
+            <p class="font-body-md text-on-surface-variant mt-2">Welcome back to Mac Store.</p>
+        </div>
+
+        {% if error %}
+            <div class="bg-error-container text-on-error-container p-4 rounded-xl mb-stack-md font-body-md">
+                {{ error.messageKey|trans(error.messageData, 'security') }}
+            </div>
+        {% endif %}
+
+        <form action="{{ path('login') }}" method="post" class="flex flex-col gap-stack-md">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}" />
+            <input type="hidden" name="_target_path" value="{{ app.request.query.get('redirect', 'home')|e }}" />
+
+            <div class="flex flex-col gap-stack-sm">
+                <label class="font-label-md text-label-md text-on-surface" for="email">Email</label>
+                <input class="px-4 py-3 rounded-xl border-none bg-surface-container-highest focus:ring-2 focus:ring-primary outline-none transition-all" type="email" id="email" name="_username" value="{{ last_username }}" required autofocus placeholder="you@example.com" />
+            </div>
+
+            <div class="flex flex-col gap-stack-sm">
+                <label class="font-label-md text-label-md text-on-surface" for="password">Password</label>
+                <input class="px-4 py-3 rounded-xl border-none bg-surface-container-highest focus:ring-2 focus:ring-primary outline-none transition-all" type="password" id="password" name="_password" required placeholder="Enter your password" />
+            </div>
+
+            <button class="w-full bg-primary text-on-primary py-3 rounded-xl font-label-md hover:opacity-90 transition-all mt-stack-sm" type="submit">Sign In</button>
+        </form>
+
+        <p class="text-center font-body-md text-on-surface-variant mt-stack-lg">
+            Don't have an account?
+            <a class="text-primary hover:underline" href="{{ path('register') }}">Create one</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

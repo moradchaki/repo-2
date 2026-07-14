@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Mac Store | Premium Apple Experience</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind Configuration -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#dfe8ff",
+                        "inverse-primary": "#aac7ff",
+                        "on-tertiary-container": "#e8e8ea",
+                        "on-surface-variant": "#414753",
+                        "secondary": "#5f5e60",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#e4e2e4",
+                        "surface-variant": "#e3e2e7",
+                        "on-tertiary-fixed": "#1a1c1d",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#e2e2e4",
+                        "on-secondary-fixed": "#1b1b1d",
+                        "on-background": "#1a1b1f",
+                        "surface-container-low": "#f4f3f8",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#c6c6c8",
+                        "background": "#faf8fe",
+                        "surface-container-highest": "#e3e2e7",
+                        "on-secondary-fixed-variant": "#474649",
+                        "primary-fixed": "#d7e3ff",
+                        "inverse-surface": "#2f3034",
+                        "primary": "#004e9f",
+                        "outline-variant": "#c1c6d5",
+                        "tertiary-container": "#67686a",
+                        "inverse-on-surface": "#f1f0f5",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#aac7ff",
+                        "surface-bright": "#faf8fe",
+                        "surface": "#faf8fe",
+                        "primary-container": "#0066cc",
+                        "surface-container": "#eeedf3",
+                        "on-primary-fixed-variant": "#00458e",
+                        "on-surface": "#1a1b1f",
+                        "secondary-fixed-dim": "#c8c6c8",
+                        "outline": "#727784",
+                        "secondary-container": "#e2dfe1",
+                        "on-tertiary-fixed-variant": "#454749",
+                        "tertiary": "#4e5052",
+                        "surface-tint": "#005cba",
+                        "surface-container-high": "#e9e7ed",
+                        "on-primary-fixed": "#001b3e",
+                        "on-secondary-container": "#636264",
+                        "surface-dim": "#dad9df",
+                        "on-tertiary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-gap": "120px",
+                        "margin-desktop": "64px",
+                        "container-max": "1200px",
+                        "stack-md": "16px",
+                        "unit": "8px",
+                        "margin-mobile": "20px",
+                        "gutter": "24px",
+                        "stack-sm": "8px",
+                        "stack-lg": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-xl": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-lg": ["19px", { "lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400" }],
+                        "display-lg-mobile": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "letterSpacing": "0", "fontWeight": "500" }],
+                        "label-sm": ["12px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "display-lg": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .glass-nav {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .hero-gradient {
+            background: radial-gradient(circle at 50% 50%, #faf8fe 0%, #eeedf3 100%);
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+    <!-- TopNavBar -->
+    <nav
+        class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-sm transition-all duration-200 ease-into-out h-16">
+        <div class="max-w-[1200px] mx-auto flex justify-between items-center px-margin-desktop h-full">
+            <!-- Brand Logo -->
+            <a class="font-headline-md text-headline-md font-bold text-on-surface" href="#">Mac Store</a>
+            <!-- Navigation Links -->
+            <div class="hidden md:flex gap-stack-lg">
+                <a class="font-label-md text-label-md text-primary border-b-2 border-primary transition-opacity duration-300"
+                    href="#">Mac</a>
+                <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-opacity duration-300"
+                    href="#">iPad</a>
+                <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-opacity duration-300"
+                    href="#">iPhone</a>
+                <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-opacity duration-300"
+                    href="#">Watch</a>
+                <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-opacity duration-300"
+                    href="#">AirPods</a>
+                <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-opacity duration-300"
+                    href="#">Support</a>
+            </div>
+            <!-- Actions -->
+            <div class="flex items-center gap-stack-md">
+                <button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-all"
+                    data-icon="search">search</button>
+                <button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-all"
+                    data-icon="shopping_bag">shopping_bag</button>
+            </div>
+        </div>
+    </nav>
+    <main class="pt-16">
+        <!-- Hero Section: MacBook Pro M3 -->
+        <section
+            class="relative min-h-[921px] flex items-center justify-center overflow-hidden bg-surface-container-lowest">
+            <div
+                class="max-w-[1200px] mx-auto px-margin-desktop w-full grid grid-cols-1 lg:grid-cols-2 gap-gutter items-center z-10">
+                <div class="flex flex-col gap-stack-md animate-fade-in-up">
+                    <span class="font-label-md text-label-md text-primary tracking-widest uppercase">New Release</span>
+                    <h1 class="font-display-lg text-display-lg text-on-surface leading-tight">MacBook Pro.<br /><span
+                            class="text-primary-container">Mind-blowing M3.</span></h1>
+                    <p class="font-body-lg text-body-lg text-on-surface-variant max-w-md">The most advanced chips ever
+                        built for a personal computer. Now in a striking Space Black finish.</p>
+                    <div class="flex gap-stack-md mt-stack-lg">
+                        <button
+                            class="px-8 py-3 bg-primary-container text-on-primary rounded-full font-label-md hover:opacity-90 transition-all shadow-md">Buy
+                            Now</button>
+                        <button
+                            class="px-8 py-3 bg-secondary-container text-on-secondary-container rounded-full font-label-md hover:bg-surface-variant transition-all">Learn
+                            More</button>
+                    </div>
+                </div>
+                <div class="relative h-[500px] lg:h-[600px] flex items-center justify-center">
+                    <img class="w-full h-full object-contain drop-shadow-2xl scale-110 lg:scale-125"
+                        data-alt="A cinematic, high-resolution product shot of the new MacBook Pro in Space Black, shown at a dramatic 45-degree angle on a pristine white surface. The screen displays a vibrant, swirling liquid metal wallpaper in deep blues and purples. Soft, diffused professional studio lighting highlights the precision-engineered aluminum body and the sleek, thin profile. The atmosphere is sophisticated and premium, capturing the essence of cutting-edge technology."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIBVIF1_IFYElaEVw1AMIJ3JYo5JViARajxtoQhvOqAeTumi8_o-yR21GDLatRi_At7x-n5bYsJ1oiqpA96I7TWPcRtg8qKCDgk2Gm1nuGzKxYYJAuevit1JWkAsGhj_as0tsp7JwXPb-_rfn-m4QS4dXboO9Y1_tZKGljDWo85YACEO9agSqcrnC57_GEc-3h-9g1dfaIJEHOMORwF6TqUije6hZ3XCZmVv23Fm5keWP71FcViRiipw1K6zK6w3NUW5ncyvgpIepD" />
+                </div>
+            </div>
+            <!-- Subtle WebGL Background Element -->
+
+        </section>
+        <!-- M3 Chip Section -->
+        <section class="py-section-gap bg-inverse-surface text-inverse-on-surface overflow-hidden">
+            <div class="max-w-[1200px] mx-auto px-margin-desktop text-center flex flex-col items-center gap-stack-lg">
+                <div class="w-32 h-32 mb-stack-md">
+                    <img class="w-full h-full object-contain"
+                        data-alt="A microscopic, highly detailed 3D render of the Apple M3 silicon chip, glowing with internal circuitry lights in Apple Blue. The chip is floating in a dark, atmospheric void with floating digital particles. The lighting is dramatic, focusing on the intricate gold and copper paths on the surface of the processor. It symbolizes extreme power and precision engineering in a minimalist, high-tech aesthetic."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZBxNgFv1m2SqNcGEVVr4ykvn8I3Y57XNEDvUm_aUKxbzLnymySKke7PZ14N2y0CRxRqB-dKG3WK9KKcQV3slUUQx_a441O450P3gUTaggWrWTsnJr6vS7lyzj2JG40nYizWWPTbCQoJD1uF4YkThrTJmCxH2wG_HgzJQ_lnRbFfYGiqf3RICy-U8N_OxsBtLsVB2dI4eTBiRFhiD9zTi433Edm0GG2mnHLX_4AxyIonL-h2rfSbQLAHWaQkKFH_poBy5OKdX9WDyX" />
+                </div>
+                <h2 class="font-headline-xl text-headline-xl max-w-2xl">M3. Three giant leaps.</h2>
+                <p class="font-body-lg text-body-lg text-outline-variant max-w-3xl mx-auto">M3, M3 Pro, and M3 Max
+                    represent the biggest breakthrough in graphics architecture for Apple silicon. A faster, more
+                    efficient GPU features Dynamic Caching and brings hardware-accelerated ray tracing to Mac.</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter w-full mt-stack-lg">
+                    <div
+                        class="p-8 rounded-xl bg-surface-container-highest/10 backdrop-blur-md border border-white/5 flex flex-col items-center gap-stack-sm">
+                        <span class="text-primary-fixed text-4xl font-bold">11-core</span>
+                        <p class="text-label-md text-outline-variant">CPU performance</p>
+                    </div>
+                    <div
+                        class="p-8 rounded-xl bg-surface-container-highest/10 backdrop-blur-md border border-white/5 flex flex-col items-center gap-stack-sm">
+                        <span class="text-primary-fixed text-4xl font-bold">14-core</span>
+                        <p class="text-label-md text-outline-variant">GPU architecture</p>
+                    </div>
+                    <div
+                        class="p-8 rounded-xl bg-surface-container-highest/10 backdrop-blur-md border border-white/5 flex flex-col items-center gap-stack-sm">
+                        <span class="text-primary-fixed text-4xl font-bold">18GB</span>
+                        <p class="text-label-md text-outline-variant">Unified memory</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Bento Grid Categories -->
+        <section class="py-section-gap bg-background">
+            <div class="max-w-[1200px] mx-auto px-margin-desktop">
+                <div class="flex justify-between items-end mb-stack-lg">
+                    <div>
+                        <h2 class="font-headline-xl text-headline-xl">Explore the lineup.</h2>
+                        <p class="font-body-md text-on-surface-variant">Find the perfect Mac for your workflow.</p>
+                    </div>
+                    <a class="text-primary font-label-md flex items-center gap-1 hover:underline" href="#">View all
+                        models <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-6 md:grid-rows-2 gap-gutter h-[800px] md:h-[600px]">
+                    <!-- MacBook Air (Bento Large) -->
+                    <div
+                        class="md:col-span-4 md:row-span-2 group relative overflow-hidden rounded-xl bg-surface-container-low transition-all hover:shadow-2xl">
+                        <div class="absolute inset-0 p-stack-lg z-10 pointer-events-none">
+                            <span
+                                class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Portable
+                                Power</span>
+                            <h3 class="font-headline-lg text-headline-lg mt-2">MacBook Air</h3>
+                            <p class="font-body-md text-on-surface-variant mt-2 max-w-xs">Strikingly thin and fast so
+                                you can work, play, or create anywhere.</p>
+                        </div>
+                        <img class="absolute bottom-0 right-0 w-3/4 h-3/4 object-contain translate-y-12 translate-x-12 group-hover:scale-105 transition-transform duration-700"
+                            data-alt="A side-profile shot of the MacBook Air in Midnight finish, hovering above a minimalist light gray background. The lighting highlights its incredibly thin wedge-shaped design and the elegant curve of the edges. The composition is airy and clean, emphasizing the lightness and portability of the device. The background is a soft gradient of off-white and very light blue, following a clean, minimalist Apple-inspired aesthetic."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMKs75VzR9JYUPDCqX8HBrjXb1lJh0PN4GWhHMEId5lwSCIXX9UzvUjwQd5LTEaRbGycJ54tviNc940_oxkStNiMNN_Aqo7ycKx_GuwoOybJAi6I-tUIltDi1zjjRn78a0gQhw7QLV-TfvHnrytqOSw5KB2YTQ8g4dMhuZ87paEXn6egHtpcUjjAxBn6AgizP3H2LXOM9VndYFNpry1YIvA8Neij62SSJpAKsCz4pUt9-e_mt__z0np-DcdUnUCSF7mQ4WApVjkaGU" />
+                        <div class="absolute bottom-stack-lg left-stack-lg z-10">
+                            <button class="bg-primary text-on-primary px-6 py-2 rounded-full font-label-md">Learn
+                                more</button>
+                        </div>
+                    </div>
+                    <!-- Mac Studio (Bento Small) -->
+                    <div
+                        class="md:col-span-2 md:row-span-1 group relative overflow-hidden rounded-xl bg-white border border-outline-variant transition-all hover:shadow-2xl">
+                        <div class="p-stack-md">
+                            <h3 class="font-headline-md text-headline-md">Mac Studio</h3>
+                            <p class="text-label-md text-on-surface-variant">Performance powerhouse.</p>
+                        </div>
+                        <img class="absolute bottom-0 right-0 w-1/2 h-1/2 object-contain group-hover:scale-110 transition-transform duration-500"
+                            data-alt="A front-facing, high-detail product shot of the Mac Studio on a dark wood desk. The aluminum finish of the device catches the ambient light from a large window off-camera, creating soft reflections. The SD card slot and ports are visible with sharp clarity. The overall mood is professional and creative, suggesting a high-end studio environment with minimal distractions."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrQrkoa_l8HS2WfFZwkWEl4vukuqjEy3HK_DcRXeYevuF0RHtxQCg0gbbVa4HS4sZlP2R7jy1vQ48NEOQUBLW11eK6DOM9HvMrUb5jXlmFLcKfznDWqFYrwh0EqgmZVJO7hwV3YBK29ag08mg5k3ZiSW25w3p7MAI4MVgA1qEeIWOgeFFGH6z5KtLv6VSc4UbwfxOtDRAahSCtVU2jc56srnkXMcqQWE4ghIVd0WyP6p0jTKZp7N7nGug2d7R8jKi3YO18HfKg-G3j" />
+                    </div>
+                    <!-- Accessories/iMac (Bento Small) -->
+                    <div
+                        class="md:col-span-2 md:row-span-1 group relative overflow-hidden rounded-xl bg-surface-container-highest transition-all hover:shadow-2xl">
+                        <div class="p-stack-md">
+                            <h3 class="font-headline-md text-headline-md">iMac</h3>
+                            <p class="text-label-md text-on-surface-variant">All in one. All in color.</p>
+                        </div>
+                        <img class="absolute bottom-0 right-0 w-3/4 h-3/4 object-contain group-hover:-rotate-3 transition-transform duration-500"
+                            data-alt="A vibrant, colorful composition featuring three new iMacs in green, yellow, and orange, arranged diagonally to show their slim profiles and color-matched stands. The shot is bright and playful, with high-key lighting that makes the pastel colors pop. The setting is a modern, sunlit home office with minimal furniture, emphasizing the clean and fun aesthetic of the iMac lineup."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxXvjh7kKBIeYlc869GidUyT2LuibWtqDPS6scQ44RiZo9btTaOjF-qZYC7nFgJvViW6Qpn9oTUm9Kboy65RWLYdm9kAzdgHLA0QPCjEs59ndQmdLLpigAbUqad6A40nbds0Jr0xfIGGZs6ZzvWAJ2YtE9Oj_RdGZhyqpkuDxlnJdJGLLNzXE2U-Mx3fDO6v9ZKcXU8kVNsMQLw-Xx-z4gFb4szP5-wz_IpUS5t77jxIxlRAmGDN_I8SuxmWBmAnHn-meVljHukNSl" />
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Feature Highlight: Engineering -->
+        <section class="py-section-gap relative overflow-hidden">
+            <div
+                class="max-w-[1200px] mx-auto px-margin-desktop grid grid-cols-1 lg:grid-cols-2 gap-section-gap items-center">
+                <div class="relative order-2 lg:order-1">
+                    <div class="aspect-square rounded-full bg-primary-fixed/30 blur-3xl absolute inset-0 -z-10"></div>
+                    <img class="w-full h-auto object-contain"
+                        data-alt="An exploded view of the MacBook Pro's internal cooling system, showing the dual fans and heat pipes in a highly technical, blueprint-style render. The materials appear as semi-transparent polished metal and glass, with a soft blue glow highlighting the airflow paths. This image demonstrates precision engineering and thermal efficiency in a clean, sophisticated digital art style."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_90cKRkEIRMKnfG4AdXK8hslPD3dZIhh73nAU4PK5NJsblg8fG5FOUiFWWzIvTVxdGpsBCQ7lrU7X5p25zHJYitaf8dU3z94FFapqiylzS3PsZrblDyBSbbKrp0UCvFlZUfoWmwVb8eLw1qf-jKEun8Aso6XgNS2TUoLhTi3R4AROSl4SPmgB26gNYxNGFzh5F_0C8qB28l03dFdmBLaqgi9XisZnCIjq7ZsaUJiD1vumYIDlCHdkSQWapeY3rl-52npW6c6GTkNy" />
+                </div>
+                <div class="flex flex-col gap-stack-md order-1 lg:order-2">
+                    <h2 class="font-headline-xl text-headline-xl text-on-surface">Pro to the max.</h2>
+                    <p class="font-body-lg text-body-lg text-on-surface-variant">A pro laptop should be capable of
+                        everything. MacBook Pro features the longest battery life ever in a Mac — up to 22 hours. That
+                        efficiency is the magic of Apple silicon.</p>
+                    <ul class="flex flex-col gap-stack-md mt-stack-md">
+                        <li class="flex items-start gap-stack-sm">
+                            <span class="material-symbols-outlined text-primary"
+                                data-icon="check_circle">check_circle</span>
+                            <span class="font-body-md">Up to 128GB of unified memory</span>
+                        </li>
+                        <li class="flex items-start gap-stack-sm">
+                            <span class="material-symbols-outlined text-primary"
+                                data-icon="check_circle">check_circle</span>
+                            <span class="font-body-md">Liquid Retina XDR display</span>
+                        </li>
+                        <li class="flex items-start gap-stack-sm">
+                            <span class="material-symbols-outlined text-primary"
+                                data-icon="check_circle">check_circle</span>
+                            <span class="font-body-md">1080p FaceTime HD camera</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        <!-- Newsletter / CTA -->
+        <section class="py-section-gap bg-surface-container-low">
+            <div class="max-w-[800px] mx-auto px-margin-desktop text-center flex flex-col items-center gap-stack-lg">
+                <h2 class="font-display-lg-mobile text-display-lg-mobile md:text-headline-xl">Stay ahead of the curve.
+                </h2>
+                <p class="font-body-lg text-body-lg text-on-surface-variant">Get the latest news on product launches,
+                    exclusive offers, and expert tips delivered to your inbox.</p>
+                <form class="flex flex-col sm:flex-row w-full gap-stack-sm mt-stack-sm">
+                    <input
+                        class="flex-grow px-6 py-4 rounded-xl border-none bg-surface-container-highest focus:ring-2 focus:ring-primary outline-none transition-all"
+                        placeholder="Enter your email address" type="email" />
+                    <button
+                        class="bg-primary text-on-primary px-10 py-4 rounded-xl font-label-md hover:opacity-90 transition-all"
+                        type="submit">Subscribe</button>
+                </form>
+                <p class="text-label-sm text-on-secondary-fixed-variant">By subscribing, you agree to our Privacy Policy
+                    and Terms of Service.</p>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer class="bg-surface-container-low border-t border-outline-variant w-full py-section-gap">
+        <div class="max-w-[1200px] mx-auto px-margin-desktop flex flex-col gap-stack-lg">
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-gutter">
+                <div class="flex flex-col gap-stack-sm">
+                    <span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface">Shop</span>
+                    <a class="text-body-md text-on-secondary-fixed-variant hover:underline transition-all"
+                        href="#">Mac</a>
+                    <a class="text-body-md text-on-secondary-fixed-variant hover:underline transition-all"
+                        href="#">iPad</a>
+                    <a class="text-body-md text-on-secondary-fixed-variant hover:underline transition-all"
+                        href="#">iPhone</a>
+                    <a class="text-body-md text-on-secondary-fixed-variant hover:underline transition-all"
+                        href="#">Watch</a>
+                </div>
+                <div class="flex flex-col gap-stack-sm">
+                    <span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface">Account</span>
+                    <a class="text-body-md text-on-secondary-fixed-variant hover:underline transition-all"
+                        href="#">Manage Apple ID</a>
+                    <a class="text-body-md text-on-secondary-fixed-variant hover:underline transition-all"
+                        href="#">Order Status</a>
+                    <a class="text-body-md text-on-secondary-fixed-variant hover:underline transition-all"
+                        href="#">Shopping Help</a>
+                </div>
+                <div class="flex flex-col gap-stack-sm">
+                    <span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface">Values</span>
+                    <a class="text-body-md text-on-secondary-fixed-variant hover:underline transition-all"
+                        href="#">Accessibility</a>
+                    <a class="text-body-md text-on-secondary-fixed-variant hover:underline transition-all"
+                        href="#">Environment</a>
+                    <a class="text-body-md text-on-secondary-fixed-variant hover:underline transition-all"
+                        href="#">Privacy</a>
+                </div>
+                <div class="flex flex-col gap-stack-sm">
+                    <span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface">About</span>
+                    <a class="text-body-md text-on-secondary-fixed-variant hover:underline transition-all"
+                        href="#">Newsroom</a>
+                    <a class="text-body-md text-on-secondary-fixed-variant hover:underline transition-all"
+                        href="#">Investors</a>
+                    <a class="text-body-md text-on-secondary-fixed-variant hover:underline transition-all"
+                        href="#">Events</a>
+                </div>
+            </div>
+            <div
+                class="pt-stack-lg border-t border-outline-variant flex flex-col md:flex-row justify-between items-center gap-stack-md text-on-secondary-fixed-variant">
+                <span class="font-body-md text-body-md">Copyright © 2024 Mac Store Inc. All rights reserved.</span>
+                <div class="flex flex-wrap gap-stack-md justify-center">
+                    <a class="text-body-md hover:underline transition-all" href="#">Privacy Policy</a>
+                    <a class="text-body-md hover:underline transition-all" href="#">Terms of Use</a>
+                    <a class="text-body-md hover:underline transition-all" href="#">Sales and Refunds</a>
+                    <a class="text-body-md hover:underline transition-all" href="#">Legal</a>
+                    <a class="text-body-md hover:underline transition-all" href="#">Site Map</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Simple Interactivity Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const nav = document.querySelector('nav');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    nav.classList.add('shadow-md');
+                    nav.classList.remove('shadow-sm');
+                } else {
+                    nav.classList.add('shadow-sm');
+                    nav.classList.remove('shadow-md');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
